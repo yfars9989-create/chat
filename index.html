@@ -1,515 +1,91 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شات يوسف الكومندا | دردشة وتعارف</title>
+<title>شات يوسف الكومندا</title>
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#0f172a;color:#fff;height:100dvh;display:flex;flex-direction:column}
-body.light{background:#f1f5f9;color:#111}
-body.light header,body.light #bar{background:#e2e8f0}
-body.light #rooms,body.light #emojis{background:#cbd5e1}
-body.light #online{background:#e0f2fe}
-body.light .msg{background:#fff;color:#111}
-body.light .msg.me{background:#2563eb;color:#fff}
-#login{position:fixed;inset:0;background:linear-gradient(160deg,#7c2d12,#1e3a8a 55%,#0f172a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:10;padding:20px;overflow-y:auto;text-align:center;color:#fff}
-#login h1{font-size:
+*{box-sizing:border-box;font-family:Tahoma}
+body{margin:0;background:#0f172a;color:#fff}
+#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);z-index:9}
+.box{width:92%;max-width:380px;text-align:center}
+input{width:100%;padding:13px;border-radius:12px;border:0;margin:6px 0;font-size:16px}
+button{padding:11px 16px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer}
+header{display:flex;gap:6px;align-items:center;padding:10px;background:#111827;position:sticky;top:0}
+header b{flex:1}
+#msgs{padding:12px;padding-bottom:90px;display:flex;flex-direction:column;gap:8px}
+.msg{background:#1e293b;padding:9px 12px;border-radius:14px;max-width:85%;align-self:flex-start;word-break:break-word}
+.me{background:#1d4ed8;align-self:flex-end}
+.msg small{display:block;opacity:.7}
+.sys{align-self:center;background:none;opacity:.7;font-size:13px}
+#bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px;background:#111827}
+#bar input{flex:1;margin:0}
+#emojis{display:none;position:fixed;bottom:64px;left:0;right:0;background:#1e293b;padding:10px;font-size:26px;z-index:5}
+#emojis span{cursor:pointer;padding:4px}
+</style></head><body>
+<div id="login"><div class="box">
+<h1>👑 شات يوسف الكومندا</h1>
+<p>اكتب اسمك وادخل على طول</p>
+<input id="name" placeholder="اسمك">
+<button style="width:100%" onclick="enter()">🔑 دخول الشات</button>
+</div></div>
+<header><b>👑 شات يوسف الكومندا</b>
+<button onclick="dice()">🎲</button>
+<button onclick="location.reload()">خروج</button></header>
+<div id="msgs"></div>
+<div id="emojis"></div>
+<div id="bar">
+<button onclick="toggleEmojis()">😀</button>
+<input id="msg" placeholder="اكتب رسالتك..." onkeydown="if(event.key=='Enter')send()">
+<button onclick="send()">إرسال</button>
+</div>
 <script>
-const BASE='yfars-chat-9989-';
-const ADMIN='يوسف';
-const ROOMS=[['main','العامة'],['games','🎮 ألعاب'],['meet','👋 تعارف'],['egypt','🇪🇬 مصر'],['help','🆘 مساعدة'],['love','❤️ رومانسي']];
-const EMOJIS=['😀','😎','🦁','🐺','🦊','🐼','👑','🔥','⭐','🌙','💎','🎮'];
-const FACES=['😂','❤️','🔥','👍','😍','😢','😡','🎉','👏','🙏','💯','😴'];
-const STICKERS=['🤣','🥰','😘','🤩','🥳','😭','🤯','🫡','💪','👑','🔥','🎉'];
-const GIFS=[
-'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif',
-'https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif',
-'https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif',
-'https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif'
-];
-const RANKS={admin:'👑 أدمن',mod:'🛡️ مشرف',vip:'💎 VIP',watch:'👁️ مراقب',member:'⭐ عضو',guest:'👤 زائر'};
-let me=null,mode='login',avatar='😀',photo='';
-let friends=JSON.parse(localStorage.getItem('chatFriends')||'[]');
-let blocked=JSON.parse(localStorage.getItem('chatBlocked')||'[]');
-let ranks=JSON.parse(localStorage.getItem('chatRanks')||'{}');
-let room='main',es=null,tes=null,people={},muted=false,closed=false,voiceOn=false,replyTo=null,msgEls={},soundOn=true,lastTyping=0,typingTimer=null,lastSent=0,lastText='',spamCount=0,welcomed={};
-const $=id=>document.getElementById(id);
-const rankOf=p=>p.name==ADMIN&&p.member?'admin':(ranks[p.name]||(p.member?'member':'guest'));
-const isAdmin=()=>me&&rankOf(me)=='admin';
-const canMod=()=>me&&['admin','mod'].includes(rankOf(me));
-const levelOf=p=>Math.floor(Math.sqrt((p.points||0)/10))+1;
-if(localStorage.getItem('chatTheme')=='light'){document.body.classList.add('light');$('themeBtn').textContent='🌙'}
-$('themeBtn').onclick=()=>{
- const light=document.body.classList.toggle('light');
- $('themeBtn').textContent=light?'🌙':'☀️';
- localStorage.setItem('chatTheme',light?'light':'dark');
-};
-$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔔':'🔕'};
-function beep(){
- if(!soundOn)return;
- try{
-  const ctx=new(window.AudioContext||window.webkitAudioContext)();
-  const o=ctx.createOscillator(),g=ctx.createGain();
-  o.frequency.value=880;o.connect(g);g.connect(ctx.destination);
-  g.gain.setValueAtTime(.15,ctx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);
-  o.start();o.stop(ctx.currentTime+.35);
- }catch(e){}
-}
-EMOJIS.forEach(e=>{
- const b=document.createElement('button');b.textContent=e;
- if(e==avatar)b.className='on';
- b.onclick=()=>{avatar=e;photo='';$('photoPrev').style.display='none';$('avatars').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
- $('avatars').appendChild(b);
+var me='',client=null;
+var TOPIC='youssef-komanda-9989/chat';
+function enter(){
+me=document.getElementById('name').value.trim();
+if(!me){alert('اكتب اسمك الأول');return}
+document.getElementById('login').style.display='none';
+client=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+client.on('connect',function(){
+client.subscribe(TOPIC);
+pub(me+' دخل الشات 👋','sys');
 });
-FACES.forEach(e=>{
- const b=document.createElement('button');b.textContent=e;
- b.onclick=()=>{$('inp').value+=e;$('inp').focus()};
- $('emojis').appendChild(b);
+client.on('message',function(t,p){
+try{var m=JSON.parse(p.toString());show(m)}catch(e){}
 });
-const stickerBtn=document.createElement('button');stickerBtn.textContent='🧸';
-stickerBtn.onclick=()=>{
- const c=prompt('🧸 ملصقات:\n'+STICKERS.map((s,i)=>(i+1)+' = '+s).join('  ')+'\n\nاكتب الرقم، أو 0 لصورة متحركة GIF:');
- if(c=='0')return sendText(GIFS[Math.floor(Math.random()*GIFS.length)]);
- const s=STICKERS[parseInt(c)-1];
- if(s)sendText('STICKER:'+s);
-};
-$('emojis').appendChild(stickerBtn);
-$('gameBtn').onclick=()=>{
- const c=prompt('🎲 ألعاب:\n1 = نرد\n2 = عملة\n3 = حجر ورقة مقص\n4 = رقم الحظ من 1 لـ 100');
- if(c=='1')sendText('🎲 رميت النرد وطلع: '+(['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)]));
- if(c=='2')sendText('🪙 رميت العملة وطلعت: '+(Math.random()<.5?'ملك 👑':'كتابة ✍️'));
- if(c=='3'){
-  const mine=prompt('1 = حجر 🪨\n2 = ورقة 📄\n3 = مقص ✂️');
-  const names=['حجر 🪨','ورقة 📄','مقص ✂️'];
-  const a=parseInt(mine)-1,b=Math.floor(Math.random()*3);
-  if(!(a>=0&&a<3))return;
-  const res=a==b?'تعادل 🤝':((a-b+3)%3==1?'كسبت 🎉':'خسرت 😅');
-  sendText('✂️ لعبت '+names[a]+' ضد الشات '+names[b]+' : '+res);
- }
- if(c=='4')sendText('🍀 رقم حظي: '+(Math.floor(Math.random()*100)+1));
-};
-function shrink(file,size,quality,cb){
- const img=new Image();
- img.onload=()=>{
-  const s=Math.min(1,size/Math.max(img.width,img.height));
-  const c=document.createElement('canvas');
-  c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
-  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  cb(c.toDataURL('image/jpeg',quality));
- };
- img.src=URL.createObjectURL(file);
 }
-$('photoBtn').onclick=()=>$('photoFile').click();
-$('photoFile').onchange=e=>{
- if(!e.target.files[0])return;
- shrink(e.target.files[0],56,.55,d=>{photo=d;$('photoPrev').src=d;$('photoPrev').style.display='block'});
-};
-$('imgBtn').onclick=()=>{
- const c=prompt('🖼️\n1 = صورة من الموبايل\n2 = لينك صورة');
- if(c=='1')$('imgFile').click();
- if(c=='2'){const url=prompt('الصق لينك الصورة:');if(url&&url.trim())sendText(url.trim())}
-};
-$('imgFile').onchange=e=>{
- if(!e.target.files[0])return;
- shrink(e.target.files[0],150,.45,d=>sendText(d));
-};
-function setMode(m){
- mode=m;
- $('tabLogin').className=m=='login'?'on':'';
- $('tabReg').className=m=='reg'?'on':'';
- $('tabGuest').className=m=='guest'?'on':'';
- $('pass').style.display=m=='guest'?'none':'block';
- $('forgot').style.display=m=='login'?'block':'none';
- $('age').style.display=m=='login'?'none':'block';
- $('gender').style.display=m=='login'?'none':'block';
- $('bio').style.display=m=='login'?'none':'block';
- $('photoBtn').style.display=m=='login'?'none':'block';
- $('secretQ').style.display=m=='reg'?'block':'none';
- $('secretA').style.display=m=='reg'?'block':'none';
- $('enterBtn').textContent=m=='login'?'🔑 دخول':m=='reg'?'📝 إنشاء الحساب':'💬 دخول كزائر';
- $('hint').textContent=m=='login'?'عندك حساب؟ اكتب اسمك والباسورد وادخل':m=='reg'?'اختار اسم وباسورد وسؤال سري واحفظهم':'ادخل باسم مستعار من غير حساب';
+function pub(text,type){
+if(client)client.publish(TOPIC,JSON.stringify({n:me,t:text,type:type||''}));
 }
-$('tabLogin').onclick=()=>setMode('login');
-$('tabReg').onclick=()=>setMode('reg');
-$('tabGuest').onclick=()=>setMode('guest');
-async function hash(t){
- const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
- return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+function send(){
+var i=document.getElementById('msg');
+if(!i.value.trim())return;
+pub(i.value.trim());i.value='';
 }
-async function getAccounts(){
- try{
-  const r=await fetch('https://ntfy.sh/'+BASE+'accounts/json?poll=1&since=all');
-  const t=await r.text(),map={};
-  t.trim().split('\n').filter(Boolean).forEach(l=>{
-   try{const a=JSON.parse(JSON.parse(l).message);map[a.name]=a}catch(e){}
-  });
-  return Object.values(map);
- }catch(e){return[]}
+function show(m){
+var d=document.createElement('div');
+d.className='msg'+(m.n==me?' me':'')+(m.type=='sys'?' sys':'');
+if(m.type=='sys'){d.textContent=m.t}
+else{
+var s=document.createElement('small');s.textContent=m.n;
+d.appendChild(s);d.appendChild(document.createTextNode(m.t));
 }
-$('forgot').onclick=async()=>{
- const name=$('name').value.trim();
- if(!name)return alert('اكتب اسم العضوية الأول');
- const acc=(await getAccounts()).find(a=>a.name==name);
- if(!acc)return alert('مفيش حساب بالاسم ده');
- if(!acc.secretQ)return alert('الحساب ده ملوش سؤال سري');
- const ans=prompt(acc.secretQ);
- if(!ans)return;
- if(await hash(name+'|'+ans.trim())!=acc.secretHash)return alert('الإجابة غلط ❌');
- const np=prompt('اكتب باسورد جديد (4 على الأقل):');
- if(!np||np.length<4)return alert('الباسورد قصير');
- await fetch('https://ntfy.sh/'+BASE+'accounts',{method:'POST',body:JSON.stringify({...acc,hash:await hash(name+'|'+np)})});
- alert('اتغير الباسورد ✅ ادخل بيه دلوقتي');
-};
-$('enterBtn').onclick=async()=>{
- const name=$('name').value.trim(),pass=$('pass').value;
- if(!name)return alert('اكتب الاسم الأول');
- if(localStorage.getItem('chatBanned')==name)return alert('انت محظور من الشات 🚫');
- $('enterBtn').textContent='⏳ ثانية...';
- if(mode=='guest'){
-  me={name:name,age:$('age').value.trim(),gender:$('gender').value,bio:$('bio').value.trim(),avatar:avatar,photo:photo,member:false,points:0};
- }else{
-  if(pass.length<4){setMode(mode);return alert('الباسورد 4 حروف أو أرقام على الأقل')}
-  const h=await hash(name+'|'+pass);
-  const found=(await getAccounts()).find(a=>a.name==name);
-  if(mode=='reg'){
-   if(found){setMode(mode);return alert('الاسم ده متاخد، اختار اسم تاني')}
-   if(!$('secretQ').value.trim()||!$('secretA').value.trim()){setMode(mode);return alert('اكتب السؤال السري وإجابته')}
-   me={name:name,age:$('age').value.trim(),gender:$('gender').value,bio:$('bio').value.trim(),avatar:avatar,photo:photo,member:true,points:0};
-   await fetch('https://ntfy.sh/'+BASE+'accounts',{method:'POST',body:JSON.stringify({...me,hash:h,secretQ:$('secretQ').value.trim(),secretHash:await hash(name+'|'+$('secretA').value.trim())})});
-   alert('اتعمل حسابك ✅ احفظ اسمك والباسورد وإجابة السؤال السري');
-  }else{
-   if(!found){setMode(mode);return alert('مفيش حساب بالاسم ده، دوس تسجيل جديد')}
-   if(found.hash!=h){setMode(mode);return alert('الباسورد غلط ❌')}
-   me={name:found.name,age:found.age,gender:found.gender,bio:found.bio||'',avatar:found.avatar,photo:found.photo||'',member:true,points:parseInt(localStorage.getItem('points-'+name)||0)};
-  }
- }
- localStorage.setItem('chatProfile',JSON.stringify(me));
- $('login').style.display='none';
- if(isAdmin())$('adminBtn').style.display='block';
- join('main','العامة');startPresence();startControl();startNotify();loadRanks();startReports();
- fetch('https://ntfy.sh/'+BASE+'welcome',{method:'POST',body:JSON.stringify({name:me.name,member:me.member})});
-};          
-async function loadRanks(){
- try{
-  const r=await fetch('https://ntfy.sh/'+BASE+'ranks/json?poll=1&since=all');
-  (await r.text()).trim().split('\n').filter(Boolean).forEach(l=>{
-   try{const x=JSON.parse(JSON.parse(l).message);if(x.from==ADMIN)ranks[x.target]=x.rank}catch(e){}
-  });
-  localStorage.setItem('chatRanks',JSON.stringify(ranks));drawOnline();
- }catch(e){}
+document.getElementById('msgs').appendChild(d);
+window.scrollTo(0,document.body.scrollHeight);
 }
-function startReports(){
- const ws=new EventSource('https://ntfy.sh/'+BASE+'welcome/sse');
- ws.onmessage=e=>{
-  try{
-   const d=JSON.parse(e.data);if(d.event!='message')return;
-   const w=JSON.parse(d.message);
-   if(w.name==me.name||welcomed[w.name])return;
-   welcomed[w.name]=1;
-   sys('🎉 أهلاً بـ '+w.name+' نورت الشات يا بطل');
-  }catch(err){}
- };
- if(!isAdmin())return;
- const rs=new EventSource('https://ntfy.sh/'+BASE+'reports/sse');
- rs.onmessage=e=>{
-  try{
-   const d=JSON.parse(e.data);if(d.event!='message')return;
-   const r=JSON.parse(d.message);
-   beep();sys('🚨 بلاغ من '+r.from+' ضد '+r.target+': '+r.reason);
-  }catch(err){}
- };
+function dice(){
+pub('🎲 رمى النرد وطلع له: '+(Math.floor(Math.random()*6)+1));
 }
-function startNotify(){
- hash(me.name).then(h=>{
-  const ns=new EventSource('https://ntfy.sh/'+BASE+'notify-'+h.slice(0,16)+'/sse');
-  ns.onmessage=e=>{
-   try{
-    const d=JSON.parse(e.data);if(d.event!='message')return;
-    const n=JSON.parse(d.message);
-    if(n.from==me.name||room.startsWith('dm-'))return;
-    beep();
-    if(confirm('🔔 '+n.from+' بيكلمك خاص، تفتح؟'))openDM(n.from);
-   }catch(err){}
-  };
- });
+var em='😀😂😍😎😭😡👍❤️🔥👑🎲⚽🎮🍕☕🌙⭐💯🙏👏🤔😴🥳';
+var box=document.getElementById('emojis');
+for(var i=0;i<em.length;i+=2){
+(function(e){
+var s=document.createElement('span');s.textContent=e;
+s.onclick=function(){document.getElementById('msg').value+=e};
+box.appendChild(s);
+})(em.substr(i,2));
 }
-$('voiceBtn').onclick=()=>{
- const v=$('voice');voiceOn=!voiceOn;
- if(voiceOn){
-  v.style.display='block';
-  v.innerHTML='<iframe allow="camera; microphone; fullscreen; display-capture" src="https://meet.jit.si/yfars-komanda-'+room+'#config.prejoinPageEnabled=false&userInfo.displayName='+encodeURIComponent(me.name)+'"></iframe>';
-  $('voiceBtn').textContent='🔴 اقفل الصوتي';
- }else{v.style.display='none';v.innerHTML='';$('voiceBtn').textContent='🎤 صوتي'}
-};
-$('outBtn').onclick=()=>{localStorage.removeItem('chatProfile');location.reload()};
-$('searchBtn').onclick=async()=>{
- const q=prompt('🔍 اكتب اسم العضو:');
- if(!q)return;
- const acc=(await getAccounts()).find(a=>a.name.includes(q.trim()));
- if(!acc)return alert('مش لاقي عضو بالاسم ده');
- showProfile(acc);
-};
-$('friendsBtn').onclick=()=>{
- if(!friends.length)return alert('لسه معندكش أصحاب، دوس على اسم أي حد');
- const other=prompt('أصحابك:\n'+friends.join('\n')+'\n\nاكتب اسم اللي عايز تكلمه:');
- if(other&&friends.includes(other.trim()))openDM(other.trim());
-};
-$('adminBtn').onclick=()=>{
- const c=prompt('👑 لوحة الأدمن\n1 = إعلان للكل\n2 = مسح الشات\n3 = قفل الغرفة\n4 = فتح الغرفة\n5 = إعطاء رتبة\nاكتب الرقم:');
- if(c=='1'){const t=prompt('اكتب الإعلان:');if(t)control('announce','all',t)}
- if(c=='2'&&confirm('تمسح الشات عند الكل؟'))control('clear','all','');
- if(c=='3')control('close','all','');
- if(c=='4')control('open','all','');
- if(c=='5'){
-  const target=prompt('اسم العضو:');if(!target)return;
-  const r=prompt('الرتبة:\n1 = 🛡️ مشرف\n2 = 💎 VIP\n3 = 👁️ مراقب\n4 = ⭐ عضو عادي');
-  const rank={'1':'mod','2':'vip','3':'watch','4':'member'}[r];
-  if(!rank)return;
-  ranks[target.trim()]=rank;localStorage.setItem('chatRanks',JSON.stringify(ranks));
-  fetch('https://ntfy.sh/'+BASE+'ranks',{method:'POST',body:JSON.stringify({from:me.name,target:target.trim(),rank:rank})});
-  control('rank',target.trim(),rank);drawOnline();alert('اتعملت ✅');
- }
-};
-async function control(action,target,text){
- await fetch('https://ntfy.sh/'+BASE+'control',{method:'POST',body:JSON.stringify({from:me.name,action:action,target:target,text:text,room:room})});
+function toggleEmojis(){
+box.style.display=box.style.display=='block'?'none':'block';
 }
-function startControl(){
- const cs=new EventSource('https://ntfy.sh/'+BASE+'control/sse');
- cs.onmessage=e=>{
-  try{
-   const d=JSON.parse(e.data);if(d.event!='message')return;
-   const c=JSON.parse(d.message);
-   if(c.from!=ADMIN)return;
-   if(c.action=='announce'){sys('📢 إعلان الأدمن: '+c.text);beep()}
-   if(c.action=='clear'&&c.room==room){$('msgs').innerHTML='';localStorage.removeItem('hist-'+room)}
-   if(c.action=='close'&&c.room==room&&!canMod()){closed=true;sys('🔒 الأدمن قفل الغرفة')}
-   if(c.action=='open'&&c.room==room){closed=false;sys('🔓 الأدمن فتح الغرفة')}
-   if(c.action=='rank'){ranks[c.target]=c.text;localStorage.setItem('chatRanks',JSON.stringify(ranks));drawOnline();if(c.target==me.name)sys('🎉 رتبتك بقت '+RANKS[c.text])}
-   if(c.target!=me.name)return;
-   if(c.action=='kick'){alert('الأدمن طردك');location.reload()}
-   if(c.action=='ban'){localStorage.setItem('chatBanned',me.name);alert('الأدمن حظرك 🚫');location.reload()}
-   if(c.action=='mute'){muted=true;sys('🔇 الأدمن كتمك')}
-   if(c.action=='unmute'){muted=false;sys('🔊 الأدمن فك الكتم عنك')}
-  }catch(err){}
- };
-}
-function sys(text){
- const d=document.createElement('div');d.className='msg sys';d.textContent=text;
- $('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;
-}
-function label(p){
- let s=RANKS[rankOf(p)]+' '+(p.photo?'':p.avatar+' ')+p.name+' 🏆'+levelOf(p);
- if(p.age)s+=' • '+p.age;
- if(p.gender)s+=' • '+p.gender;
- return s;
-}
-function showProfile(p){
- const card=$('profileCard');
- card.innerHTML='';
- if(p.photo){const im=document.createElement('img');im.src=p.photo;card.appendChild(im)}
- else{const d=document.createElement('div');d.className='big';d.textContent=p.avatar||'😀';card.appendChild(d)}
- const h=document.createElement('h2');h.className='r-'+rankOf(p);h.textContent=p.name;card.appendChild(h);
- const info=document.createElement('p');
- info.textContent=RANKS[rankOf(p)]+' • 🏆 مستوى '+levelOf(p)+' • '+(p.points||0)+' نقطة'+(p.age?' • '+p.age+' سنة':'')+(p.gender?' • '+p.gender:'');
- card.appendChild(info);
- if(p.bio){const b=document.createElement('p');b.textContent='📝 '+p.bio;card.appendChild(b)}
- const close=document.createElement('button');close.textContent='قفل';
- close.onclick=()=>$('profile').style.display='none';
- card.appendChild(close);
- if(p.name!=me.name){
-  const dm=document.createElement('button');dm.textContent='🔒 خاص';dm.style.marginRight='8px';
-  dm.onclick=()=>{$('profile').style.display='none';openDM(p.name)};
-  card.appendChild(dm);
- }
- $('profile').style.display='flex';
-}
-function userMenu(name){
- if(name==me.name)return showProfile(me);
- let menu=name+'\n1 = 👤 البروفايل\n2 = خاص\n3 = إضافة صديق\n4 = بلوك\n5 = 🚨 بلاغ للأدمن';
- if(canMod())menu+='\n6 = طرد\n7 = حظر\n8 = كتم\n9 = فك كتم';
- const c=prompt(menu+'\nاكتب الرقم:');
- if(c=='1')showProfile(people[name]||{name:name,avatar:'😀',member:true});
- if(c=='2')openDM(name);
- if(c=='3'&&!friends.includes(name)){friends.push(name);localStorage.setItem('chatFriends',JSON.stringify(friends));alert('اتضاف لاصحابك ⭐')}
- if(c=='4'&&confirm('تعمل بلوك لـ '+name+'؟')){blocked.push(name);localStorage.setItem('chatBlocked',JSON.stringify(blocked));alert('اتعمل بلوك 🚫')}
- if(c=='5'){
-  const reason=prompt('🚨 سبب البلاغ:');
-  if(reason){fetch('https://ntfy.sh/'+BASE+'reports',{method:'POST',body:JSON.stringify({from:me.name,target:name,reason:reason})});alert('وصل البلاغ للأدمن ✅')}
- }
- if(!canMod())return;
- if(c=='6'&&confirm('تطرد '+name+'؟'))control('kick',name,'');
- if(c=='7'&&confirm('تحظر '+name+' نهائي؟'))control('ban',name,'');
- if(c=='8')control('mute',name,'');
- if(c=='9')control('unmute',name,'');
-}
-function drawRooms(){
- const box=$('rooms');box.innerHTML='';
- const online=Object.values(people).filter(p=>Date.now()-p.seen<50000);
- ROOMS.forEach(r=>{
-  const n=online.filter(p=>p.room==r[0]).length;
-  const b=document.createElement('button');b.textContent=r[1]+' ('+n+')';
-  if(r[0]==room)b.className='on';
-  b.onclick=()=>join(r[0],r[1]);box.appendChild(b);
- });
- const p=document.createElement('button');p.textContent='🔒 خاص';
- p.onclick=()=>{
-  const other=prompt('اكتب اسم اللي عايز تكلمه خاص:');
-  if(other&&other.trim()!=me.name)openDM(other.trim());
- };
- box.appendChild(p);
- const pr=document.createElement('button');pr.textContent='🔐 غرفة بباسورد';
- pr.onclick=async()=>{
-  const name=prompt('اسم الغرفة:');if(!name)return;
-  const pass=prompt('باسورد الغرفة (اللي معاه الباسورد بس يدخل):');if(!pass)return;
-  const h=await hash(name.trim()+'|'+pass);
-  join('priv-'+h.slice(0,20),'🔐 '+name.trim());
-  alert('ادخل انت وصحابك بنفس اسم الغرفة ونفس الباسورد');
- };
- box.appendChild(pr);
-}
-function openDM(other){
- const pair=[me.name,other].sort().join('-');
- join('dm-'+btoa(unescape(encodeURIComponent(pair))).replace(/[^a-zA-Z0-9]/g,''),'🔒 خاص مع '+other);
- hash(other).then(h=>fetch('https://ntfy.sh/'+BASE+'notify-'+h.slice(0,16),{method:'POST',body:JSON.stringify({from:me.name})}));
-}
-function join(r,name){
- room=r;closed=false;msgEls={};
- if(voiceOn)$('voiceBtn').click();
- $('title').textContent='💬 '+name;$('msgs').innerHTML='';$('typing').textContent='';
- drawRooms();pingPresence();
- JSON.parse(localStorage.getItem('hist-'+room)||'[]').forEach(m=>add(m,m.time));
- if(es)es.close();
- es=new EventSource('https://ntfy.sh/'+BASE+room+'/sse?since=12h');
- es.onmessage=e=>{
-  try{
-   const d=JSON.parse(e.data);if(d.event!='message')return;
-   const m=JSON.parse(d.message);
-   if(blocked.includes(m.name))return;
-   handle(m,d.time);
-  }catch(err){}
- };
- if(tes)tes.close();
- tes=new EventSource('https://ntfy.sh/'+BASE+room+'-typing/sse');
- tes.onmessage=e=>{
-  try{
-   const d=JSON.parse(e.data);if(d.event!='message')return;
-   const t=JSON.parse(d.message);
-   if(t.name==me.name)return;
-   $('typing').textContent='✍️ '+t.name+' بيكتب دلوقتي...';
-   clearTimeout(typingTimer);
-   typingTimer=setTimeout(()=>$('typing').textContent='',3000);
-  }catch(err){}
- };
-}
-function handle(m,time){
- if(m.type=='delete'&&msgEls[m.target]){msgEls[m.target].remove();return}
- if(m.type=='edit'&&msgEls[m.target]){msgEls[m.target].querySelector('.txt').textContent=m.text+' (اتعدلت)';return}
- if(m.type=='like'&&msgEls[m.target]){
-  const s=msgEls[m.target].querySelector('.likes');
-  s.textContent=' ❤️ '+(parseInt(s.dataset.n||0)+1);s.dataset.n=parseInt(s.dataset.n||0)+1;return;
- }
- if(m.type&&m.type!='msg')return;
- if(msgEls[m.id])return;
- add(m,time);
- if(m.name!=me.name&&Date.now()/1000-time<10)beep();
- const hist=JSON.parse(localStorage.getItem('hist-'+room)||'[]');
- if(!hist.find(x=>x.id==m.id)){
-  hist.push({...m,time:time});
-  localStorage.setItem('hist-'+room,JSON.stringify(hist.slice(-200)));
- }
-}
-function add(m,time){
- const isSticker=m.text&&m.text.startsWith('STICKER:');
- const d=document.createElement('div');
- d.className='msg'+(m.name==me.name?' me':'')+(isSticker?' sticker':'');
- const b=document.createElement('b');b.className='r-'+rankOf(m);
- if(m.photo){const im=document.createElement('img');im.className='ava';im.src=m.photo;b.appendChild(im)}
- b.appendChild(document.createTextNode(' '+label(m)));
- b.onclick=()=>userMenu(m.name);
- d.appendChild(b);
- if(m.reply){
-  const q=document.createElement('div');q.className='quote';q.textContent='↩️ '+m.reply;d.appendChild(q);
- }
- const isImg=m.text&&(m.text.startsWith('data:[STRIPPED]
- const s=document.createElement('span');s.className='txt';
- s.textContent=isSticker?m.text.slice(8):isImg?'':m.text;
- d.appendChild(s);
- if(isImg){const img=document.createElement('img');img.className='pic';img.src=m.text;d.appendChild(img)}
- const foot=document.createElement('div');
- const t=document.createElement('small');
- t.textContent=new Date((time||Date.now()/1000)*1000).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
- const likes=document.createElement('small');likes.className='likes';
- foot.append(t,likes);d.appendChild(foot);
- const acts=document.createElement('div');acts.className='acts';
- const mk=(txt,fn)=>{const x=document.createElement('button');x.textContent=txt;x.onclick=fn;acts.appendChild(x)};
- mk('❤️',()=>publish({type:'like',target:m.id,name:me.name}));
- mk('↩️',()=>{replyTo=m.name+': '+(isImg?'🖼️ صورة':isSticker?'🧸 ملصق':m.text);$('replyText').textContent='رد على '+replyTo;$('replyBar').style.display='flex';$('inp').focus()});
- if(m.name==me.name||canMod()){
-  mk('✏️',()=>{const nt=prompt('عدّل رسالتك:',isImg||isSticker?'':m.text);if(nt)publish({type:'edit',target:m.id,text:nt,name:me.name})});
-  mk('🗑️',()=>{if(confirm('تمسح الرسالة؟'))publish({type:'delete',target:m.id,name:me.name})});
- }
- d.appendChild(acts);
- $('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;
- if(m.id)msgEls[m.id]=d;
-}
-$('replyX').onclick=()=>{replyTo=null;$('replyBar').style.display='none'};
-async function publish(obj){
- await fetch('https://ntfy.sh/'+BASE+room,{method:'POST',body:JSON.stringify(obj)});
-}
-async function sendText(text){
- if(muted)return alert('انت مكتوم 🔇');
- if(closed&&!canMod())return alert('الغرفة مقفولة 🔒');
- if(Date.now()-lastSent<1200){spamCount++;if(spamCount>=3)return alert('هدي شوية 🚫 سبام ممنوع');return}
- if(text==lastText&&text.length<100)return alert('متكررش نفس الرسالة 🚫');
- lastSent=Date.now();lastText=text;spamCount=0;
- me.points=(me.points||0)+1;
- localStorage.setItem('points-'+me.name,me.points);
- const m={...me,type:'msg',id:Date.now()+'-'+Math.random().toString(36).slice(2,7),text:text};
- if(replyTo){m.reply=replyTo;replyTo=null;$('replyBar').style.display='none'}
- publish(m);
-}
-async function send(){
- const text=$('inp').value.trim();
- if(!text||!me)return;$('inp').value='';sendText(text);
-}
-$('sendBtn').onclick=send;
-$('inp').onkeydown=e=>{if(e.key=='Enter')send()};
-$('inp').oninput=()=>{
- if(!me||Date.now()-lastTyping<2500)return;
- lastTyping=Date.now();
- fetch('https://ntfy.sh/'+BASE+room+'-typing',{method:'POST',body:JSON.stringify({name:me.name})});
-};
-function pingPresence(){
- if(!me)return;
- fetch('https://ntfy.sh/'+BASE+'presence',{method:'POST',body:JSON.stringify({...me,room:room})});
-}
-function startPresence(){
- pingPresence();setInterval(pingPresence,20000);
- const ps=new EventSource('https://ntfy.sh/'+BASE+'presence/sse?since=1m');
- ps.onmessage=e=>{
-  try{
-   const d=JSON.parse(e.data);if(d.event!='message')return;
-   const p=JSON.parse(d.message);
-   if(blocked.includes(p.name))return;
-   people[p.name]={...p,seen:Date.now()};drawOnline();
-  }catch(err){}
- };
- setInterval(drawOnline,10000);
-}
-function drawOnline(){
- const box=$('online');box.innerHTML='🟢 أونلاين:';
- Object.values(people).filter(p=>Date.now()-p.seen<50000).forEach(p=>{
-  const s=document.createElement('span');
-  s.className='r-'+rankOf(p);
-  s.textContent=RANKS[rankOf(p)].split(' ')[0]+' '+(p.photo?'':p.avatar+' ')+p.name+' 🏆'+levelOf(p);
-  s.onclick=()=>userMenu(p.name);
-  box.appendChild(s);
- });
- if(me)drawRooms();
-}
-</script>
-</body>
-</html>
-   
+</script></body></html>
