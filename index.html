@@ -1,48 +1,390 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شات يوسف الكومندا</title>
-<style>
-*{box-sizing:border-box;font-family:Tahoma,Arial}
-body{margin:0;background:#fff;color:#222;height:100dvh;display:flex;flex-direction:column}
-input,select,button{padding:13px;border:1px solid #ddd;border-radius:25px;font-size:16px}
-button{background:#111827;color:#fff;font-weight:bold;cursor:pointer}
-#newLogin{position:fixed;inset:0;z-index:20;color:#fff;text-align:center;background:linear-gradient(#0009,#000c),url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900') center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;gap:14px}
-.logo{font-size:52px;font-weight:bold;color:#38bdf8}.logo b{color:#ef4444}
-.logoSub{background:linear-gradient(90deg,#0284c7,#dc2626);padding:3px 28px;border-radius:20px;font-size:24px;font-weight:bold}
-#newLogin p{font-size:19px;line-height:1.9;margin:5px}
-.bigBtn{width:88%;max-width:340px;padding:17px;border:0;border-radius:35px;font-size:21px;font-weight:bold;color:#fff}
-.green{background:#65a30d}.dark{background:#374151}
-#memberForm{display:none;flex-direction:column;gap:10px;width:88%;max-width:340px}
-#memberForm input,#memberForm select{text-align:center;border:0}
-#visitorModal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:flex-start;justify-content:center;padding-top:55px}
-.vCard{background:#fff;width:92%;max-width:420px;border-radius:8px;padding:22px}
-.vCard input{width:100%;margin-bottom:16px;text-align:right;border-radius:7px}
-.vRow{display:flex;gap:14px;margin-bottom:18px}.vRow select{flex:1;border-radius:7px}
-.vBtn{width:100%;padding:17px;border:0;border-radius:7px;background:#0ea5e9;color:#fff;font-size:21px;font-weight:bold}
-#app{display:none;flex:1;flex-direction:column;min-height:0}
-#top{background:#1f2937;color:#fff;display:flex;justify-content:space-around;padding:9px 4px;font-size:14px;text-align:center}
-#top span{cursor:pointer}
-#msgs{flex:1;overflow-y:auto;padding:10px 8px}
-.msg{display:flex;gap:7px;margin-bottom:13px;font-size:19px}
-.avatar{width:50px;height:50px;border-radius:50%;background:#111827;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;border:2px solid #facc15;cursor:pointer}
-.badge{background:#111827;color:#facc15;padding:2px 10px;border-radius:5px;font-weight:bold;font-size:16px}
-.girlName{color:#ec4899;font-weight:bold;font-size:18px}.ownerName{color:#b45309;font-weight:bold;font-size:18px}.adminName{color:#0284c7;font-weight:bold;font-size:18px}
-.sys{text-align:center;color:#dc2626;font-weight:bold;margin:10px;font-size:18px}
-#send{display:flex;gap:7px;padding:8px;border-top:1px solid #e5e7eb}
-#send input{flex:1;font-size:19px;padding:15px}#send button{width:46px;height:46px;border-radius:50%;padding:0}
-#bottom{background:#1f2937;color:#fff;display:flex;justify-content:space-around;padding:8px;font-size:14px;text-align:center}
-#bottom span{cursor:pointer}
-#users{display:none;background:#fff;overflow-y:auto;max-height:82%}
-.searchBox{display:flex;padding:12px;color:#555}
+<script>
+var sara={name:'💕Layla Ahmed💕',rank:'girl',age:22};
+</script><script>
+function saveMe(){localStorage.setItem('me',JSON.stringify(me))}
+var savedMe=localStorage.getItem('me');
+if(savedMe)me=JSON.parse(savedMe);
+</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"",databaseURL:"",projectId:""};
+let db=null;
+if(firebaseConfig.apiKey){firebase.initializeApp(firebaseConfig);db=firebase.database()}
+</script><style>
+body{margin:0;font-family:Tahoma}
+#top,#bottom{background:#1f2937;color:#fff;display:flex;justify-content:space-around;padding:9px;font-size:14px;text-align:center}
+.msg{display:flex;gap:7px;margin:13px 8px;font-size:19px}
+.avatar{width:50px;height:50px;border-radius:50%;background:#111827;border:2px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:24px}
+.badge{background:#111827;color:#facc15;padding:2px 10px;border-radius:5px;font-weight:bold}
+.girlName{color:#ec4899;font-weight:bold}
+.ownerName{color:#b45309;font-weight:bold}
+</style><style>
 .onlineBar{background:#16a34a;color:#fff;text-align:center;padding:11px;font-weight:bold;font-size:18px}
 .banner{margin:7px 5px;border-radius:12px;color:#fff;padding:8px 10px;display:flex;align-items:center;gap:9px;cursor:pointer}
 .banner .pic{width:54px;height:54px;border-radius:50%;background:#111827;border:3px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:26px}
-.banner .info{flex:1;text-align:center}.banner .nm{font-weight:bold;font-size:18px}
+.banner .info{flex:1;text-align:center}
+</style><style>
+.onlineBar{background:#16a34a;color:#fff;text-align:center;padding:11px;font-weight:bold;font-size:18px}
+.banner{margin:7px 5px;border-radius:12px;color:#fff;padding:8px 10px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.banner .pic{width:54px;height:54px;border-radius:50%;background:#111827;border:3px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:26px}
+.banner .info{flex:1;text-align:center}
+</style><style>
+#newLogin{position:fixed;inset:0;z-index:20;color:#fff;text-align:center;background:linear-gradient(#0009,#000c),url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900') center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;gap:14px}
+.bigBtn{width:88%;max-width:340px;padding:17px;border:0;border-radius:35px;font-size:21px;font-weight:bold;color:#fff}
+.green{background:#65a30d}.dark{background:#374151}
+</style>
+<div id="newLogin">
+<h1>شات يوسف الكومندا</h1>
+<p>استمتع معنا على غرف دردشة كتابية وصوتية<br>تحدث الآن عام وخاص بدون قيود</p>
+<button class="bigBtn green" onclick="showForm()">✈️ دخول الأعضاء</button>
+<button class="bigBtn dark" onclick="el('visitorModal').style.display='flex'">دخول الزوار</button>
+</div><style>
+.logo{font-size:52px;font-weight:bold;color:#38bdf8}
+.logo b{color:#ef4444}
+.logoSub{background:linear-gradient(90deg,#0284c7,#dc2626);padding:3px 28px;border-radius:20px;font-size:24px;font-weight:bold;color:#fff}
+</style>
+<div class="logo">👑 <b>Youssef</b></div>
+<div class="logoSub">يوسف الكومندا</div><style>
+#proPage{display:none;position:fixed;inset:0;z-index:40;background:#000;color:#fff;overflow-y:auto}
+.proCover{height:290px;position:relative;background:linear-gradient(135deg,#7f1d1d,#dc2626 45%,#111827)}
+.proCover .x{position:absolute;top:14px;left:16px;font-size:28px;cursor:pointer}
+.proPic{position:absolute;right:18px;bottom:58px;width:112px;height:112px;border-radius:16px;background:#111827;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:58px}
+.proName{position:absolute;right:145px;bottom:105px;font-size:25px;font-weight:bold}
+.proKing{position:absolute;right:145px;bottom:140px;font-weight:bold}
+.proTabs{display:flex;justify-content:space-around;background:#7f1d1d;padding:14px 4px;font-weight:bold}
+.proRow{display:flex;justify-content:space-between;padding:22px 28px;border-bottom:1px solid #fff2;font-size:18px}
+</style>
+<div id="proPage">
+<div class="proCover">
+<span class="x" onclick="el('proPage').style.display='none'">✕</span>
+<div class="proKing" id="proStatus">King 🔥</div>
+<div class="proName" id="proName"></div>
+<div class="proPic" id="proPic"></div>
+</div>
+<div class="proTabs"><span>معلوماتي</span><span>الأصدقاء</span><span>إهداء</span><span>الهدايا</span></div>
+<div id="proInfo"></div>
+</div>
+<script>
+function profile(u){
+ selected=u;el('proName').textContent=u.name;
+ el('proPic').textContent=u.avatar||icon(u.rank);
+ el('proStatus').textContent=u.status||'King 🔥';
+ let rows=[['العمر 📅',(u.age||31)+' سنة'],['الجنس ⚧',u.rank=='girl'?'أنثى':'ذكر'],['العلاقة ❤️','أعزب'],['البلد 🌐','Egypt'],['اللغة 🔤','Arabic']];
+ el('proInfo').innerHTML=rows.map(r=>'<div class="proRow"><span>'+r[1]+'</span><b>'+r[0]+'</b></div>').join('');
+ el('proPage').style.display='block';
+}
+</script><style>
+#emojiPanel{display:none;background:#fff;border-top:2px solid #111827}
+#emojiGrid{display:grid;grid-template-columns:repeat(7,1fr);padding:10px;max-height:230px;overflow-y:auto;text-align:center}
+#emojiGrid span{font-size:31px;cursor:pointer;padding:5px}
+</style>
+<div id="emojiPanel"><div id="emojiGrid"></div></div>
+<script>
+let emojis=['😂','🤣','😍','🥰','😘','😎','🤔','😴','🥺','😭','😡','🥳','😇','👻','🔥','💕','❤️','💔','👑','⭐','🌸','👍','👏','🙏','💪','🌹','🎁','🎉','😈','👀','💋','🤲','😋','😜','😏'];
+el('emojiGrid').innerHTML=emojis.map(e=>'<span onclick="pickEmoji(\''+e+'\')">'+e+'</span>').join('');
+function toggleEmoji(){let p=el('emojiPanel');p.style.display=p.style.display=='block'?'none':'block'}
+function pickEmoji(e){el('text').value+=e;el('text').focus()}
+</script><style>
+#accMenu{display:none;position:fixed;top:52px;right:8px;z-index:50;background:#fff;width:82%;max-width:340px;border-radius:10px;box-shadow:0 8px 30px #0006;overflow:hidden}
+.accItem{padding:19px 18px;border-bottom:1px solid #eee;font-size:18px;cursor:pointer;display:flex;justify-content:space-between}
+</style>
+<div id="accMenu">
+<div class="accItem"><span>زائر 👤</span><b id="accName"></b></div>
+<div class="accItem" onclick="alert('نقاط حسابك: 100 نقطة 🪙')"><span>نقاط الحساب</span><span>🪙</span></div>
+<div class="accItem" onclick="el('accMenu').style.display='none';profile(me)"><span>ملفي الشخصي</span><span>👤</span></div>
+<div class="accItem" onclick="alert('غادرت الغرفة 👋')"><span>غادر الغرفة</span><span>⬅️</span></div>
+<div class="accItem" onclick="logout()"><span>خروج</span><span>🚪</span></div>
+</div>
+<script>
+function toggleAcc(){el('accName').textContent=me.name||'';let m=el('accMenu');m.style.display=m.style.display=='block'?'none':'block'}
+</script><style>
+#privWin{display:none;position:fixed;left:0;right:0;bottom:0;height:58%;z-index:45;background:#fff;flex-direction:column;box-shadow:0 -5px 25px #0005}
+#privHead{background:#374151;color:#fff;display:flex;gap:18px;padding:12px 16px;font-size:20px}
+#privHead b{flex:1}
+#privMsgs{flex:1;overflow-y:auto;padding:14px}
+.pMsg{margin-bottom:12px}.pMsg b{color:#b45309}
+#privSend{display:flex;gap:8px;padding:10px;border-top:1px solid #e5e7eb}
+#privSend input{flex:1;padding:13px;border:1px solid #ddd;border-radius:25px}
+</style>
+<div id="privWin">
+<div id="privHead">
+<span onclick="el('privWin').style.display='none'">✕</span>
+<span>⚙️</span><span>➖</span><span>⛶</span>
+<b id="privName"></b><span>🌈</span>
+</div>
+<div id="privMsgs"></div>
+<div id="privSend">
+<button onclick="sendPrivate()">➤</button>
+<input id="privText" placeholder="اكتب هنا..." onkeydown="if(event.key=='Enter')sendPrivate()">
+</div>
+</div>
+<script>
+function openPrivate(u){
+ selected=u;el('privName').textContent='✦⚡'+u.name+'⚡✦';
+ el('privMsgs').innerHTML='';el('privWin').style.display='flex';el('privText').focus();
+}
+function drawPrivate(name,text){
+ let d=document.createElement('div');d.className='pMsg';
+ d.innerHTML='<b>'+name+'</b> : '+text;
+ el('privMsgs').appendChild(d);el('privMsgs').scrollTop=el('privMsgs').scrollHeight;
+}
+</script><script>
+function sendPrivate(){
+ let t=el('privText').value.trim();if(!t)return;el('privText').value='';
+ drawPrivate(me.name,t);
+ let typing=document.createElement('div');typing.className='pMsg';typing.style.color='#888';
+ typing.textContent=selected.name+' يكتب الآن... ✍️';
+ el('privMsgs').appendChild(typing);
+ setTimeout(()=>{typing.remove();drawPrivate(selected.name,replies[Math.floor(Math.random()*replies.length)])},2200);
+}
+   </script><script>
+var oldMemberJoin=memberJoin;
+memberJoin=function(){
+ if(el('mRank').value=='owner'){
+  let p=prompt('اكتب باسورد المالك 👑');
+  if(p!='كومندا123')return alert('الباسورد غلط، انت مش المالك');
+ }
+ oldMemberJoin();
+};
+   </script><style>
 #roomsPanel{display:none;position:fixed;top:52px;right:0;width:82%;max-width:380px;z-index:48;background:#fff;border-radius:0 0 0 12px;box-shadow:-5px 8px 25px #0004;overflow:hidden}
-.roomHead{display:flex;flex-direction:row-reverse;justify-content:space-between;padding:16px;font-size:18px;border-bottom:1px solid #eee}
-.roomHead b{font-size:21px}
+.roomHead{display:flex;justify-content:space-between;padding:16px;font-size:18px;border-bottom:1px solid #eee}
 .room{display:flex;align-items:center;gap:12px;padding:17px 16px;border-bottom:1px solid #f3f4f6;cursor:pointer;font-size:20px}
-.room .rPic{width:46px;height:46px;border-radius:9px;background:#111
+.room .rPic{width:46px;height:46px;border-radius:9px;background:#111827;display:flex;align-items:center;justify-content:center;font-size:24px}
+.room .rName{flex:1;text-align:right}
+.room .rCount{color:#16a34a;font-weight:bold}
+</style>
+<div id="roomsPanel">
+<div class="roomHead"><span onclick="el('roomsPanel').style.display='none'">✕</span><span>البحث عن أشخاص 🔍</span></div>
+<div id="roomsList"></div>
+</div>
+<script>
+var rooms=[
+{name:'الغرفة العامة',count:73,icon:'💬'},
+{name:'غرفة || اليمن',count:21,icon:'🇾🇪'},
+{name:'غُرفة || مصر EG',count:13,icon:'🇪🇬'},
+{name:'حرب 💋🔥',count:7,icon:'🌹'},
+{name:'🎵 أغاني وسهر 🎵',count:3,icon:'🎧'},
+{name:'غُرفة || إسلاميات',count:2,icon:'🕌'},
+{name:'آخر شقاوة 😋',count:1,icon:'😈'},
+{name:'غرفه || الإدارة',count:0,icon:'🛡️'}];
+el('roomsList').innerHTML=rooms.map(function(r){
+ return '<div class="room" onclick="enterRoom(\''+r.name+'\')">'
+ +'<div class="rPic">'+r.icon+'</div>'
+ +'<div class="rName">'+r.name+'</div>'
+ +'<div class="rCount">👤 '+r.count+'</div></div>';
+}).join('');
+function toggleRooms(){let p=el('roomsPanel');p.style.display=p.style.display=='block'?'none':'block'}
+function enterRoom(name){
+ el('roomsPanel').style.display='none';el('msgs').innerHTML='';
+ let d=document.createElement('div');d.className='sys';d.textContent='دخلت '+name+' 🎉';
+ el('msgs').appendChild(d);
+ setTimeout(function(){
+  let b=bots[Math.floor(Math.random()*bots.length)];
+  drawMsg({name:b.name,rank:b.rank,age:b.age,text:'منور '+name+' ✨'});
+ },900);
+}
+</script><style>
+.roomHead{flex-direction:row-reverse}
+.roomHead::after{content:'الغرف';font-weight:bold;font-size:21px}
+.msg{font-size:19px}
+.girlName,.ownerName,.adminName{font-size:18px}
+.badge{font-size:16px}
+.avatar{width:50px;height:50px;font-size:24px}
+#send input{font-size:19px;padding:15px}
+#top,#bottom{font-size:14px}
+.room{font-size:20px}
+.sys{font-size:18px}
+</style><script>
+function playWelcome(){
+ try{
+  let ctx=new (window.AudioContext||window.webkitAudioContext)();
+  [523,659,784].forEach(function(f,i){
+   let o=ctx.createOscillator(),g=ctx.createGain();
+   o.frequency.value=f;o.type='sine';
+   g.gain.setValueAtTime(.25,ctx.currentTime+i*.18);
+   g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.18+.35);
+   o.connect(g);g.connect(ctx.destination);
+   o.start(ctx.currentTime+i*.18);o.stop(ctx.currentTime+i*.18+.4);
+  });
+ }catch(e){}
+ try{
+  let v=new SpeechSynthesisUtterance('أهلاً بيك في شات يوسف الكومندا');
+  v.lang='ar-EG';v.rate=.95;speechSynthesis.speak(v);
+ }catch(e){}
+}
+var oldSaveStart=saveStart;
+saveStart=function(){playWelcome();oldSaveStart();};
+var oldEnterRoom=enterRoom;
+enterRoom=function(name){playWelcome();oldEnterRoom(name);};
+</script><script>
+document.querySelectorAll('.proTabs span').forEach(function(tab){
+ tab.style.cursor='pointer';
+ tab.onclick=function(){
+  let t=tab.textContent.trim();
+  if(t=='معلوماتي'){profile(selected);return}
+  if(t=='الأصدقاء')el('proInfo').innerHTML='<div class="proRow"><span>🌸 نور</span><b>صديقة</b></div><div class="proRow"><span>⭐ ماركو</span><b>صديق</b></div>';
+  if(t=='إهداء')el('proInfo').innerHTML='<div class="proRow"><span onclick="alert(\'بعت وردة 🌹\')" style="font-size:34px;cursor:pointer">🌹</span><span onclick="alert(\'بعت قلب ❤️\')" style="font-size:34px;cursor:pointer">❤️</span><span onclick="alert(\'بعت تاج 👑\')" style="font-size:34px;cursor:pointer">👑</span><b>دوس على هدية</b></div>';
+  if(t=='الهدايا')el('proInfo').innerHTML='<div class="proRow"><span>🌹 وردة من ماركو</span><b>الهدايا</b></div><div class="proRow"><span>❤️ قلب من نور</span><b>الهدايا</b></div>';
+ };
+});
+</script><style>
+#proActions{display:flex;gap:8px;padding:12px;background:#111827}
+#proActions button{flex:1;border:0;border-radius:8px;padding:13px;font-size:16px;color:#fff;font-weight:bold}
+#editPanel{display:none;position:fixed;inset:0;z-index:60;background:#000a;align-items:center;justify-content:center}
+.editCard{background:#fff;width:92%;max-width:400px;border-radius:14px;padding:20px;color:#222}
+.editCard input,.editCard select{width:100%;margin-bottom:12px;padding:13px;border:1px solid #ddd;border-radius:25px;text-align:right}
+</style>
+
+<div id="editPanel"><div class="editCard">
+<h3>تعديل البروفايل ✏️</h3>
+<input id="eName" placeholder="اسمك الجديد">
+<input id="eAge" type="number" placeholder="عمرك">
+<input id="eStatus" placeholder="حالتك، مثال: King 🔥">
+<select id="eAvatar">
+<option value="👑">👑 تاج</option><option value="😎">😎 نظارة</option>
+<option value="🦁">🦁 أسد</option><option value="🌸">🌸 وردة</option>
+<option value="⭐">⭐ نجمة</option><option value="👤">👤 عادي</option>
+</select>
+<button style="width:100%;padding:13px;border:0;border-radius:25px;background:#111827;color:#fff;font-weight:bold" onclick="saveProfile()">حفظ ✅</button>
+<button style="width:100%;margin-top:8px;padding:13px;border:0;border-radius:25px;background:#6b7280;color:#fff;font-weight:bold" onclick="el('editPanel').style.display='none'">إلغاء</button>
+</div></div>
+
+<script>
+var likes=JSON.parse(localStorage.getItem('likes')||'{}');
+var actions=document.createElement('div');
+actions.id='proActions';
+actions.innerHTML='<button style="background:#f59e0b" onclick="editProfile()">✏️ تعديل البروفايل</button>'
++'<button style="background:#dc2626" onclick="likeProfile()">👍 لايك <span id="likeCount">23</span></button>'
++'<button style="background:#0ea5e9" onclick="el(\'proPage\').style.display=\'none\';openPrivate(selected)">💬 خاص</button>';
+el('proPage').insertBefore(actions,document.querySelector('.proTabs'));
+
+var oldProfile=profile;
+profile=function(u){
+ oldProfile(u);
+ el('likeCount').textContent=likes[u.name]||23;
+};
+function likeProfile(){
+ likes[selected.name]=(likes[selected.name]||23)+1;
+ localStorage.setItem('likes',JSON.stringify(likes));
+ el('likeCount').textContent=likes[selected.name];
+}
+function editProfile(){
+ if(selected.name!=me.name)return alert('ده بروفايل '+selected.name+'، تعديل البروفايل لاسمك انت بس. ادخل حسابي واختار ملفي الشخصي');
+ el('eName').value=me.name;
+ el('eAge').value=me.age||'';
+ el('eStatus').value=me.status||'King 🔥';
+ el('editPanel').style.display='flex';
+}
+function saveProfile(){
+ let n=el('eName').value.trim();
+ if(!n)return alert('اكتب اسمك');
+ me.name=n;me.age=el('eAge').value;
+ me.status=el('eStatus').value;me.avatar=el('eAvatar').value;
+ localStorage.setItem('me',JSON.stringify(me));
+ el('editPanel').style.display='none';
+ profile(me);
+ document.querySelector('.proKing').textContent=me.status||'King 🔥';
+ el('proPic').textContent=me.avatar;
+ alert('اتحفظ بروفايلك يا '+me.name+' ✅');
+}
+</script><style>
+#adminPanel{display:none;position:fixed;inset:0;z-index:70;background:#000c;overflow-y:auto;padding:20px}
+.adminCard{background:#fff;border-radius:14px;padding:18px;max-width:430px;margin:auto}
+.adminCard h3{text-align:center;margin-top:0}
+.adminBtn{width:100%;padding:15px;margin-bottom:10px;border:0;border-radius:10px;color:#fff;font-size:17px;font-weight:bold}
+.adminUser{display:flex;align-items:center;gap:8px;padding:12px 4px;border-bottom:1px solid #eee}
+.adminUser b{flex:1}
+.adminUser button{border:0;border-radius:7px;padding:8px 10px;color:#fff;font-weight:bold}
+</style>
+
+<div id="adminPanel"><div class="adminCard">
+<h3>👑 لوحة تحكم المالك</h3>
+<button class="adminBtn" style="background:#dc2626" onclick="adminAnnounce()">📢 إعلان لكل الشات</button>
+<button class="adminBtn" style="background:#f59e0b" onclick="adminPin()">📌 تثبيت رسالة</button>
+<button class="adminBtn" style="background:#374151" onclick="el('msgs').innerHTML='';alert('اتمسح الشات 🧹')">🧹 مسح الشات</button>
+<button class="adminBtn" style="background:#7c3aed" onclick="adminLock()" id="lockBtn">🔒 قفل الغرفة</button>
+<h4>المتصلين، طرد وكتم وترقية:</h4>
+<div id="adminUsers"></div>
+<button class="adminBtn" style="background:#6b7280;margin-top:14px" onclick="el('adminPanel').style.display='none'">إغلاق ✕</button>
+</div></div>
+
+<script>
+var muted={},roomLocked=false;
+function openAdmin(){
+ if(me.rank!='owner')return alert('لوحة التحكم للمالك بس 👑');
+ el('adminUsers').innerHTML=bots.map(function(b,i){
+  return '<div class="adminUser"><b>'+b.name+'</b>'
+  +'<button style="background:#dc2626" onclick="kickUser('+i+')">طرد</button>'
+  +'<button style="background:#f59e0b" onclick="muteUser('+i+')">كتم</button>'
+  +'<button style="background:#16a34a" onclick="promoteUser('+i+')">مشرف ⭐</button></div>';
+ }).join('');
+ el('adminPanel').style.display='block';
+}
+function sysMsg(t){
+ let d=document.createElement('div');d.className='sys';d.textContent=t;
+ el('msgs').appendChild(d);el('msgs').scrollTop=el('msgs').scrollHeight;
+}
+function kickUser(i){
+ let b=bots.splice(i,1)[0];
+ sysMsg('👑 المالك طرد '+b.name+' من الغرفة 🚪');
+ drawUsers([me,...bots]);openAdmin();
+}
+function muteUser(i){
+ muted[bots[i].name]=true;
+ sysMsg('🔇 تم كتم '+bots[i].name);
+}
+function promoteUser(i){
+ bots[i].rank='admin';
+ sysMsg('⭐ '+bots[i].name+' بقى مشرف');
+ drawUsers([me,...bots]);
+}
+function adminAnnounce(){
+ let t=prompt('اكتب الإعلان 📢');if(!t)return;
+ sysMsg('📢 إعلان المالك: '+t);
+ el('adminPanel').style.display='none';
+}
+function adminPin(){
+ let t=prompt('اكتب الرسالة المثبتة 📌');if(!t)return;
+ sysMsg('📌 مثبت: '+t);
+ el('adminPanel').style.display='none';
+}
+function adminLock(){
+ roomLocked=!roomLocked;
+ el('lockBtn').textContent=roomLocked?'🔓 فتح الغرفة':'🔒 قفل الغرفة';
+ sysMsg(roomLocked?'🔒 المالك قفل الغرفة':'🔓 المالك فتح الغرفة');
+}
+/* زرار اللوحة في قائمة حسابي */
+var adminItem=document.createElement('div');
+adminItem.className='accItem';
+adminItem.innerHTML='<span>لوحة تحكم المالك</span><span>👑</span>';
+adminItem.onclick=function(){el('accMenu').style.display='none';openAdmin()};
+el('accMenu').appendChild(adminItem);
+/* الأوامر المكتوبة في الشات */
+var oldSendMsg=sendMsg;
+sendMsg=function(){
+ let t=el('text').value.trim();
+ if(me.rank=='owner'&&t.startsWith('/')){
+  el('text').value='';
+  if(t=='/لوحة'){openAdmin();return}
+  if(t=='/مسح'){el('msgs').innerHTML='';return}
+  if(t.startsWith('/اعلان ')){sysMsg('📢 إعلان المالك: '+t.slice(7));return}
+  if(t.startsWith('/طرد ')){
+   let n=t.slice(5);
+   let i=bots.findIndex(b=>b.name.includes(n));
+   if(i>-1)kickUser(i);else alert('مش لاقي '+n);
+   return;
+  }
+  if(t.startsWith('/كتم ')){
+   let n=t.slice(5);
+   let i<style>
+#roomSettings{display:none;position:fixed;inset:0;z-index:71;background:#000c;overflow-y:auto;padding:20px}
+.setCard{background:#fff;border-radius:14px;padding:18px;max-width:430px;margin:auto}
+.setCard h3{text-align:center;margin-top:0}
+.setCard label{font-weight:bold;display:block;margin:14px 0 6px}
+.setCard input,.setCard select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;text-align:right}
+.setRow{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #eee;font-size:17px}
+.setRow input{width:24px;height:24px}
+</style>
+
+<div id="roomSettings"><div
