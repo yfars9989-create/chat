@@ -9,7 +9,6 @@
 body{margin:0;background:#fff;color:#222;height:100dvh;display:flex;flex-direction:column}
 input,select,button{padding:13px;border:1px solid #ddd;border-radius:25px;font-size:16px}
 button{background:#111827;color:#fff;font-weight:bold;cursor:pointer}
-/* 6: صفحة الدخول */
 #newLogin{position:fixed;inset:0;z-index:20;color:#fff;text-align:center;background:linear-gradient(#0009,#000c),url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900') center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;gap:14px}
 .logo{font-size:52px;font-weight:bold;color:#38bdf8}.logo b{color:#ef4444}
 .logoSub{background:linear-gradient(90deg,#0284c7,#dc2626);padding:3px 28px;border-radius:20px;font-size:24px;font-weight:bold}
@@ -18,245 +17,32 @@ button{background:#111827;color:#fff;font-weight:bold;cursor:pointer}
 .green{background:#65a30d}.dark{background:#374151}
 #memberForm{display:none;flex-direction:column;gap:10px;width:88%;max-width:340px}
 #memberForm input,#memberForm select{text-align:center;border:0}
-/* 7: دخول الزوار */
 #visitorModal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:flex-start;justify-content:center;padding-top:55px}
 .vCard{background:#fff;width:92%;max-width:420px;border-radius:8px;padding:22px}
 .vCard input{width:100%;margin-bottom:16px;text-align:right;border-radius:7px}
 .vRow{display:flex;gap:14px;margin-bottom:18px}.vRow select{flex:1;border-radius:7px}
 .vBtn{width:100%;padding:17px;border:0;border-radius:7px;background:#0ea5e9;color:#fff;font-size:21px;font-weight:bold}
-/* 4: شكل الشات */
 #app{display:none;flex:1;flex-direction:column;min-height:0}
-#top{background:#1f2937;color:#fff;display:flex;justify-content:space-around;padding:9px 4px;font-size:12px;text-align:center}
+#top{background:#1f2937;color:#fff;display:flex;justify-content:space-around;padding:9px 4px;font-size:14px;text-align:center}
 #top span{cursor:pointer}
 #msgs{flex:1;overflow-y:auto;padding:10px 8px}
-.msg{display:flex;gap:7px;margin-bottom:13px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#111827;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:2px solid #facc15;cursor:pointer}
-.badge{background:#111827;color:#facc15;padding:2px 10px;border-radius:5px;font-weight:bold;font-size:14px}
-.girlName{color:#ec4899;font-weight:bold}.ownerName{color:#b45309;font-weight:bold}.adminName{color:#0284c7;font-weight:bold}
-.sys{text-align:center;color:#dc2626;font-weight:bold;margin:10px}
+.msg{display:flex;gap:7px;margin-bottom:13px;font-size:19px}
+.avatar{width:50px;height:50px;border-radius:50%;background:#111827;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;border:2px solid #facc15;cursor:pointer}
+.badge{background:#111827;color:#facc15;padding:2px 10px;border-radius:5px;font-weight:bold;font-size:16px}
+.girlName{color:#ec4899;font-weight:bold;font-size:18px}.ownerName{color:#b45309;font-weight:bold;font-size:18px}.adminName{color:#0284c7;font-weight:bold;font-size:18px}
+.sys{text-align:center;color:#dc2626;font-weight:bold;margin:10px;font-size:18px}
 #send{display:flex;gap:7px;padding:8px;border-top:1px solid #e5e7eb}
-#send input{flex:1}#send button{width:46px;height:46px;border-radius:50%;padding:0}
-#bottom{background:#1f2937;color:#fff;display:flex;justify-content:space-around;padding:8px;font-size:12px;text-align:center}
+#send input{flex:1;font-size:19px;padding:15px}#send button{width:46px;height:46px;border-radius:50%;padding:0}
+#bottom{background:#1f2937;color:#fff;display:flex;justify-content:space-around;padding:8px;font-size:14px;text-align:center}
 #bottom span{cursor:pointer}
-/* 5: المتصلين */
 #users{display:none;background:#fff;overflow-y:auto;max-height:82%}
 .searchBox{display:flex;padding:12px;color:#555}
 .onlineBar{background:#16a34a;color:#fff;text-align:center;padding:11px;font-weight:bold;font-size:18px}
 .banner{margin:7px 5px;border-radius:12px;color:#fff;padding:8px 10px;display:flex;align-items:center;gap:9px;cursor:pointer}
 .banner .pic{width:54px;height:54px;border-radius:50%;background:#111827;border:3px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:26px}
 .banner .info{flex:1;text-align:center}.banner .nm{font-weight:bold;font-size:18px}
-/* 9: البروفايل */
-#proPage{display:none;position:fixed;inset:0;z-index:40;background:#000;color:#fff;overflow-y:auto}
-.proCover{height:290px;position:relative;background:linear-gradient(135deg,#7f1d1d,#dc2626 45%,#111827)}
-.proCover .x{position:absolute;top:14px;left:16px;font-size:28px;cursor:pointer}
-.proPic{position:absolute;right:18px;bottom:58px;width:112px;height:112px;border-radius:16px;background:#111827;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:58px}
-.proName{position:absolute;right:145px;bottom:105px;font-size:25px;font-weight:bold}
-.proKing{position:absolute;right:145px;bottom:140px;font-weight:bold}
-.proBtns{position:absolute;left:14px;bottom:14px;display:flex;gap:8px}
-.proBtns button{border:0;border-radius:6px;padding:10px 18px}
-.proTabs{display:flex;justify-content:space-around;background:#7f1d1d;padding:14px 4px;font-weight:bold}
-.proRow{display:flex;justify-content:space-between;padding:22px 28px;border-bottom:1px solid #fff2;font-size:18px}
-/* 10: السمايلات */
-#emojiPanel{display:none;background:#fff;border-top:2px solid #111827}
-#emojiGrid{display:grid;grid-template-columns:repeat(7,1fr);padding:10px;max-height:230px;overflow-y:auto;text-align:center}
-#emojiGrid span{font-size:31px;cursor:pointer;padding:5px}
-/* 11: قائمة حسابي */
-#accMenu{display:none;position:fixed;top:52px;right:8px;z-index:50;background:#fff;width:82%;max-width:340px;border-radius:10px;box-shadow:0 8px 30px #0006;overflow:hidden}
-.accItem{padding:19px 18px;border-bottom:1px solid #eee;font-size:18px;cursor:pointer;display:flex;justify-content:space-between}
-/* 12: الخاص */
-#privWin{display:none;position:fixed;left:0;right:0;bottom:0;height:58%;z-index:45;background:#fff;flex-direction:column;box-shadow:0 -5px 25px #0005}
-#privHead{background:#374151;color:#fff;display:flex;gap:18px;padding:12px 16px;font-size:20px}
-#privHead b{flex:1}#privMsgs{flex:1;overflow-y:auto;padding:14px}
-.pMsg{margin-bottom:12px}.pMsg b{color:#b45309}
-#privSend{display:flex;gap:8px;padding:10px;border-top:1px solid #e5e7eb}#privSend input{flex:1}
-</style>
-</head>
-<body>
-
-<!-- 8: الاسم -->
-<div id="newLogin">
-<div class="logo">👑 <b>Youssef</b></div>
-<div class="logoSub">يوسف الكومندا</div>
-<h1>شات يوسف الكومندا</h1>
-<p>استمتع معنا على غرف دردشة كتابية وصوتية<br>تعارف شات كتابي للجوال بدون تسجيل مجاناً<br>تحدث الآن عام وخاص بدون قيود أو اشتراك</p>
-<div id="memberForm">
-<input id="mName" placeholder="اكتب اسمك المزخرف">
-<input id="mAge" type="number" placeholder="عمرك">
-<select id="mRank"><option value="member">زائر</option><option value="girl">بنت 🌸</option><option value="admin">مشرف ⭐</option><option value="owner">مالك 👑</option></select>
-<button class="bigBtn green" onclick="memberJoin()">دخول ✈️</button>
-</div>
-<button class="bigBtn green" id="memberBtn" onclick="showForm()">✈️ دخول الأعضاء</button>
-<button class="bigBtn dark" onclick="el('visitorModal').style.display='flex'">دخول الزوار</button>
-<div>جديد هنا<br><b style="font-size:22px" onclick="showForm()">سجل الآن</b></div>
-</div>
-
-<div id="visitorModal"><div class="vCard">
-<span style="float:left;font-size:24px" onclick="el('visitorModal').style.display='none'">✕</span>
-<h2>دخول الزوار</h2>
-<input id="vName" placeholder="اسم المستخدم">
-<div class="vRow"><select id="vAge"></select>
-<select id="vGender"><option value="member">ذكر</option><option value="girl">أنثى</option></select></div>
-<button class="vBtn" onclick="doVisitor()">دخول ⏎</button>
-</div></div>
-
-<div id="app">
-<div id="top">
-<span onclick="toggleUsers()">☰<br>المتصلين</span><span>🔥<br>تفاعل</span>
-<span>💎<br>الكبار</span><span onclick="location.reload()">🔄<br>تحديث</span>
-<span>✉️<br>رسالة</span><span onclick="toggleAcc()">👤<br>حسابي</span>
-</div>
-<div id="users"></div>
-<div id="msgs"></div>
-<div id="emojiPanel"><div id="emojiGrid"></div></div>
-<div id="send">
-<button onclick="toggleEmoji()">😊</button>
-<input id="text" placeholder="اكتب هنا..." onkeydown="if(event.key=='Enter')sendMsg()">
-<button onclick="sendMsg()">➤</button>
-</div>
-<div id="bottom">
-<span>🔍<br>بحث</span><span onclick="toggleUsers()">👥<br>المتصلين</span>
-<span>🏠<br>الغرف</span><span onclick="showForm2()">📝<br>تسجيل</span>
-<span onclick="logout()">🚪<br>خروج</span>
-</div>
-</div>
-
-<div id="accMenu">
-<div class="accItem"><span>زائر 👤</span><b id="accName"></b></div>
-<div class="accItem" onclick="alert('نقاط حسابك: 100 نقطة 🪙')"><span>نقاط الحساب</span><span>🪙</span></div>
-<div class="accItem" onclick="el('accMenu').style.display='none';profile(me)"><span>ملفي الشخصي</span><span>👤</span></div>
-<div class="accItem" onclick="alert('غادرت الغرفة 👋')"><span>غادر الغرفة</span><span>⬅️</span></div>
-<div class="accItem" onclick="logout()"><span>خروج</span><span>🚪</span></div>
-</div>
-
-<div id="proPage">
-<div class="proCover">
-<span class="x" onclick="el('proPage').style.display='none'">✕</span>
-<div class="proKing">King 🔥</div>
-<div class="proName" id="proName"></div>
-<div class="proPic" id="proPic"></div>
-<div class="proBtns">
-<button style="background:#f59e0b">🚩</button>
-<button style="background:#dc2626">🚫</button>
-<button style="background:#0ea5e9" onclick="el('proPage').style.display='none';openPrivate(selected)">💬</button>
-<span>23 👍</span>
-</div></div>
-<div class="proTabs"><span>معلوماتي</span><span>الأصدقاء</span><span>إهداء</span><span>الهدايا</span></div>
-<div id="proInfo"></div>
-</div>
-
-<div id="privWin">
-<div id="privHead">
-<span onclick="el('privWin').style.display='none'">✕</span>
-<span>⚙️</span><span>➖</span><span>⛶</span>
-<b id="privName"></b><span>🌈</span>
-</div>
-<div id="privMsgs"></div>
-<div id="privSend">
-<button onclick="sendPrivate()">➤</button>
-<input id="privText" placeholder="اكتب هنا..." onkeydown="if(event.key=='Enter')sendPrivate()">
-</div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script>
-/* 3: النسخة الحقيقية، حط مفاتيح Firebase هنا */
-const firebaseConfig={apiKey:"",databaseURL:"",projectId:""};
-const el=id=>document.getElementById(id);
-let me={},db=null,selected=null;
-let bots=[
-{name:'💕Layla Ahmed💕',rank:'girl',age:22},
-{name:'✦⚡محمد⚡✦',rank:'owner',age:28},
-{name:'ماركو',rank:'admin',age:26},
-{name:'🌸نور🌸',rank:'girl',age:20},
-{name:'صاحبي',rank:'member',age:24}];
-let replies=['دوووووم 💕','يارب 🤲','شخبارك','الحمدلله بخير وانت كيفك','منور يا غالي ✨','😂😂😂','هلا والله 👋'];
-let gradients=['linear-gradient(90deg,#7f1d1d,#dc2626)','linear-gradient(90deg,#111827,#374151)','linear-gradient(90deg,#0369a1,#38bdf8)','linear-gradient(90deg,#134e4a,#0f766e)','linear-gradient(90deg,#a16207,#facc15)','linear-gradient(90deg,#831843,#ec4899)'];
-let statuses=['💎 VIP','نبض القلب','ربنا محرمناااش','💜 Lady boss','مخطوبة يا غجر','منور الشات ✨'];
-let flags=['🇪🇬','🇪🇬','🇸🇦','🇪🇬','🇧🇸','🇲🇦'];
-function icon(r){return r=='owner'?'👑':r=='admin'?'⭐':r=='girl'?'🌸':'👤'}
-for(let i=12;i<=60;i++){let o=document.createElement('option');o.value=i;o.textContent=i;if(i==20)o.selected=true;el('vAge').appendChild(o)}
-function showForm(){el('memberForm').style.display='flex';el('memberBtn').style.display='none'}
-function showForm2(){logout()}
-function memberJoin(){
- let n=el('mName').value.trim();if(!n)return alert('اكتب اسمك');
- me={name:n,age:el('mAge').value,rank:el('mRank').value};saveStart();
-}
-function doVisitor(){
- let n=el('vName').value.trim();if(!n)return alert('اكتب اسم المستخدم');
- me={name:n,age:el('vAge').value,rank:el('vGender').value};
- el('visitorModal').style.display='none';saveStart();
-}
-/* 2: حفظ الدخول */
-function saveStart(){localStorage.setItem('me',JSON.stringify(me));el('newLogin').style.display='none';start()}
-function logout(){localStorage.removeItem('me');location.reload()}
-function start(){
- el('app').style.display='flex';
- if(firebaseConfig.apiKey){
-  firebase.initializeApp(firebaseConfig);db=firebase.database();
-  let ref=db.ref('users').push(me);ref.onDisconnect().remove();
-  db.ref('users').on('value',s=>drawUsers(Object.values(s.val()||{})));
-  db.ref('msgs').limitToLast(100).on('child_added',s=>drawMsg(s.val()));
- }else{
-  drawUsers([me,...bots]);
-  drawMsg({name:'✦⚡محمد⚡✦',rank:'owner',text:'ماركو بوجودك يا غالي'});
-  drawMsg({name:'💕Layla Ahmed💕',rank:'girl',text:'دوووووم 💕'});
- }
- let d=document.createElement('div');d.className='sys';
- d.textContent='صاحبي : إنضم للغرفة (# '+me.name+' #)';
- el('msgs').appendChild(d);
-}
-function drawUsers(list){
- let html='<div class="searchBox"><span onclick="toggleUsers()">✕</span><span style="flex:1;text-align:center">🔍 البحث عن أشخاص</span></div>';
- html+='<div class="onlineBar">👥 '+list.length+' متصل</div>';
- html+=list.map((u,i)=>'<div class="banner" style="background:'+gradients[i%6]+'" onclick=\'profile('+JSON.stringify(u)+')\'><div class="pic">'+icon(u.rank)+'</div><div class="info"><div class="nm">'+u.name+'</div><div>'+statuses[i%6]+'</div></div><div>'+icon(u.rank)+'</div><div style="font-size:24px">'+flags[i%6]+'</div></div>').join('');
- el('users').innerHTML=html;
-}
-function drawMsg(m){
- let cls=m.rank=='girl'?'girlName':m.rank=='owner'?'ownerName':m.rank=='admin'?'adminName':'';
- let d=document.createElement('div');d.className='msg';
- d.innerHTML='<div class="avatar" onclick=\'profile('+JSON.stringify(m)+')\'>'+icon(m.rank)+'</div><div><span class="badge">'+icon(m.rank)+'</span> <span class="'+cls+'">'+m.name+'</span> :<div>'+m.text+'</div></div>';
- el('msgs').appendChild(d);el('msgs').scrollTop=el('msgs').scrollHeight;
-}
-function sendMsg(){
- let t=el('text').value.trim();if(!t)return;el('text').value='';
- let m={name:me.name,rank:me.rank,age:me.age,text:t};
- if(db)db.ref('msgs').push(m);
- else{drawMsg(m);setTimeout(()=>{let b=bots[Math.floor(Math.random()*bots.length)];drawMsg({name:b.name,rank:b.rank,age:b.age,text:replies[Math.floor(Math.random()*replies.length)]})},1200)}
-}
-function toggleUsers(){let u=el('users');u.style.display=u.style.display=='block'?'none':'block'}
-function toggleAcc(){el('accName').textContent=me.name||'';let m=el('accMenu');m.style.display=m.style.display=='block'?'none':'block'}
-/* 1 و 9: البروفايل */
-function profile(u){
- selected=u;el('proName').textContent=u.name;el('proPic').textContent=icon(u.rank);
- let rows=[['العمر 📅',(u.age||31)+' سنة'],['الجنس ⚧',u.rank=='girl'?'أنثى':'ذكر'],['العلاقة ❤️','أعزب'],['البلد 🌐','Egypt'],['اللغة 🔤','Arabic'],['الثيم 🎭','system'],['تاريخ الإنضمام 👤','2026-12-17']];
- el('proInfo').innerHTML=rows.map(r=>'<div class="proRow"><span>'+r[1]+'</span><b>'+r[0]+'</b></div>').join('');
- el('proPage').style.display='block';
-}
-let emojis=['😂','🤣','😍','🥰','😘','😎','🤔','😴','🥺','😭','😡','🥳','😇','👻','🔥','💕','❤️','💔','👑','⭐','🌸','👍','👏','🙏','💪','🌹','🎁','🎉','😈','👀','💋','🤲','😋','😜','😏'];
-el('emojiGrid').innerHTML=emojis.map(e=>'<span onclick="pickEmoji(\''+e+'\')">'+e+'</span>').join('');
-function toggleEmoji(){let p=el('emojiPanel');p.style.display=p.style.display=='block'?'none':'block'}
-function pickEmoji(e){el('text').value+=e;el('text').focus()}
-function openPrivate(u){
- selected=u;el('privName').textContent='✦⚡'+u.name+'⚡✦';
- el('privMsgs').innerHTML='';el('privWin').style.display='flex';el('privText').focus();
-}
-function drawPrivate(name,text){
- let d=document.createElement('div');d.className='pMsg';
- d.innerHTML='<b>'+name+'</b> : '+text;
- el('privMsgs').appendChild(d);el('privMsgs').scrollTop=el('privMsgs').scrollHeight;
-}
-/* 13: يكتب الآن */
-function sendPrivate(){
- let t=el('privText').value.trim();if(!t)return;el('privText').value='';
- drawPrivate(me.name,t);
- let typing=document.createElement('div');typing.className='pMsg';typing.style.color='#888';
- typing.textContent=selected.name+' يكتب الآن... ✍️';
- el('privMsgs').appendChild(typing);
- setTimeout(()=>{typing.remove();drawPrivate(selected.name,replies[Math.floor(Math.random()*replies.length)])},2200);
-}
-let saved=localStorage.getItem('me');
-if(saved){me=JSON.parse(saved);el('newLogin').style.display='none';start()}
-</script>
-</body>
-</html>
+#roomsPanel{display:none;position:fixed;top:52px;right:0;width:82%;max-width:380px;z-index:48;background:#fff;border-radius:0 0 0 12px;box-shadow:-5px 8px 25px #0004;overflow:hidden}
+.roomHead{display:flex;flex-direction:row-reverse;justify-content:space-between;padding:16px;font-size:18px;border-bottom:1px solid #eee}
+.roomHead b{font-size:21px}
+.room{display:flex;align-items:center;gap:12px;padding:17px 16px;border-bottom:1px solid #f3f4f6;cursor:pointer;font-size:20px}
+.room .rPic{width:46px;height:46px;border-radius:9px;background:#111
