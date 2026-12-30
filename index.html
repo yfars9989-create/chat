@@ -385,6 +385,20 @@ sendMsg=function(){
 .setCard input,.setCard select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;text-align:right}
 .setRow{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #eee;font-size:17px}
 .setRow input{width:24px;height:24px}
-</style>
+</style><script>
+window.addEventListener('load',function(){
+ document.querySelectorAll('#newLogin button').forEach(function(b){
+  b.removeAttribute('onclick');
+  b.addEventListener('click',function(){
+   alert('الزرار شغال ✅ دوست على: '+b.textContent.trim());
+   if(b.textContent.includes('الزوار')){
+    if(el('visitorModal')){el('visitorModal').style.display='flex';el('visitorModal').style.pointerEvents='auto';}
+   }else{
+    showForm();
+   }
+  });
+ });
+});
+</script>
 
 <div id="roomSettings"><div
