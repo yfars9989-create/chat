@@ -6,86 +6,56 @@
 <style>
 *{box-sizing:border-box;font-family:Tahoma}
 body{margin:0;background:#0f172a;color:#fff}
-#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);z-index:9}
-.box{width:92%;max-width:380px;text-align:center}
-input{width:100%;padding:13px;border-radius:12px;border:0;margin:6px 0;font-size:16px}
-button{padding:11px 16px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer}
-header{display:flex;gap:6px;align-items:center;padding:10px;background:#111827;position:sticky;top:0}
+body.light{background:#f1f5f9;color:#111}
+#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e3a8a,#0f172a);z-index:9;overflow:auto}
+.box{width:92%;max-width:380px;text-align:center;padding:20px 0}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:0;margin:6px 0;font-size:16px}
+button{padding:10px 14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;background:#1e293b}
+.tabs button.on{background:#2563eb}
+#avatars,#pAvatars{font-size:30px}
+#avatars span,#pAvatars span{cursor:pointer;padding:4px}
+#avatars span.on,#pAvatars span.on{background:#2563eb;border-radius:10px}
+header{display:flex;gap:6px;align-items:center;padding:10px;background:#111827;position:sticky;top:0;z-index:4}
 header b{flex:1}
+#rooms{display:flex;gap:6px;padding:8px;background:#111827;overflow-x:auto}
+#rooms button{background:#1e293b;white-space:nowrap}
+#rooms button.on{background:#2563eb}
+#online{padding:6px 10px;background:#1e293b;font-size:13px}
+#typing{padding:2px 10px;font-size:13px;opacity:.8;min-height:18px}
 #msgs{padding:12px;padding-bottom:90px;display:flex;flex-direction:column;gap:8px}
-.msg{background:#1e293b;padding:9px 12px;border-radius:14px;max-width:85%;align-self:flex-start;word-break:break-word}
+.msg{background:#1e293b;padding:9px 12px;border-radius:14px;max-width:85%;align-self:flex-start;word-break:break-word;color:#fff}
 .me{background:#1d4ed8;align-self:flex-end}
-.msg small{display:block;opacity:.7}
-.sys{align-self:center;background:none;opacity:.7;font-size:13px}
+.msg small{display:block;opacity:.8;cursor:pointer}
+.msg img{max-width:220px;border-radius:10px;display:block}
+.msg audio{max-width:220px;display:block}
+.sticker{font-size:64px;background:none}
+.sys{align-self:center;background:none;opacity:.7;font-size:13px;color:inherit}
 #bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px;background:#111827}
 #bar input{flex:1;margin:0}
-#emojis{display:none;position:fixed;bottom:64px;left:0;right:0;background:#1e293b;padding:10px;font-size:26px;z-index:5}
+#emojis{display:none;position:fixed;bottom:64px;left:0;right:0;background:#1e293b;padding:10px;font-size:26px;z-index:5;max-height:200px;overflow:auto}
 #emojis span{cursor:pointer;padding:4px}
+.panel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10;align-items:center;justify-content:center}
+.panel .box{background:#1e293b;border-radius:16px;padding:18px;max-height:88vh;overflow:auto}
+.bigAv{font-size:72px}
 </style></head><body>
 <div id="login"><div class="box">
 <h1>👑 شات يوسف الكومندا</h1>
-<p>اكتب اسمك وادخل على طول</p>
-<input id="name" placeholder="اسمك">
-<button style="width:100%" onclick="enter()">🔑 دخول الشات</button>
+<div class="tabs">
+<button id="tLogin" class="on" onclick="setMode('login')">🔑 دخول</button>
+<button id="tReg" onclick="setMode('reg')">✨ تسجيل</button>
+<button id="tGuest" onclick="setMode('guest')">👤 زائر</button>
+</div>
+<div id="avatars"></div>
+<input id="name" placeholder="اسم العضوية">
+<input id="pass" type="password" placeholder="الباسورد">
+<button id="mainBtn" style="width:100%" onclick="enter()">🔑 دخول الشات</button>
+<p id="err" style="color:#f87171"></p>
 </div></div>
 <header><b>👑 شات يوسف الكومندا</b>
+<button onclick="openProfile()">👤 البروفيل</button>
 <button onclick="dice()">🎲</button>
+<button id="adminBtn" style="display:none" onclick="admin()">👑 الأدمن</button>
+<button onclick="document.body.classList.toggle('light')">🌙</button>
 <button onclick="location.reload()">خروج</button></header>
-<div id="msgs"></div>
-<div id="emojis"></div>
-<div id="bar">
-<button onclick="toggleEmojis()">😀</button>
-<input id="msg" placeholder="اكتب رسالتك..." onkeydown="if(event.key=='Enter')send()">
-<button onclick="send()">إرسال</button>
-</div>
-<script>
-var me='',client=null;
-var TOPIC='youssef-komanda-9989/chat';
-function enter(){
-me=document.getElementById('name').value.trim();
-if(!me){alert('اكتب اسمك الأول');return}
-document.getElementById('login').style.display='none';
-client=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
-client.on('connect',function(){
-client.subscribe(TOPIC);
-pub(me+' دخل الشات 👋','sys');
-});
-client.on('message',function(t,p){
-try{var m=JSON.parse(p.toString());show(m)}catch(e){}
-});
-}
-function pub(text,type){
-if(client)client.publish(TOPIC,JSON.stringify({n:me,t:text,type:type||''}));
-}
-function send(){
-var i=document.getElementById('msg');
-if(!i.value.trim())return;
-pub(i.value.trim());i.value='';
-}
-function show(m){
-var d=document.createElement('div');
-d.className='msg'+(m.n==me?' me':'')+(m.type=='sys'?' sys':'');
-if(m.type=='sys'){d.textContent=m.t}
-else{
-var s=document.createElement('small');s.textContent=m.n;
-d.appendChild(s);d.appendChild(document.createTextNode(m.t));
-}
-document.getElementById('msgs').appendChild(d);
-window.scrollTo(0,document.body.scrollHeight);
-}
-function dice(){
-pub('🎲 رمى النرد وطلع له: '+(Math.floor(Math.random()*6)+1));
-}
-var em='😀😂😍😎😭😡👍❤️🔥👑🎲⚽🎮🍕☕🌙⭐💯🙏👏🤔😴🥳';
-var box=document.getElementById('emojis');
-for(var i=0;i<em.length;i+=2){
-(function(e){
-var s=document.createElement('span');s.textContent=e;
-s.onclick=function(){document.getElementById('msg').value+=e};
-box.appendChild(s);
-})(em.substr(i,2));
-}
-function toggleEmojis(){
-box.style.display=box.style.display=='block'?'none':'block';
-}
-</script></body></html>
+<div id="
