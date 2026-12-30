@@ -334,5 +334,87 @@ function drawEmojis(){
 }
 drawEmojis();
 </script>
+ <script>
+var myPicHTML='';
+people[0].likes=128;people[0].ip='41.33.***.***';people[0].other='لا يوجد';
+people[1].likes=342;people[1].ip='156.207.***.***';people[1].other='يوجد حساب آخر ⚠️';
+people[2].likes=96;people[2].ip='197.45.***.***';people[2].other='لا يوجد';
+people[3].likes=3;people[3].ip='41.128.***.***';people[3].other='غير معروف';
+
+var prof=document.createElement('div');
+prof.className='panel';prof.id='personProfile';
+prof.innerHTML='<div id="personInfo"></div>'
++'<input id="personPrivate" placeholder="اكتب له في الخاص...">'
++'<button onclick="sendToPerson()">✉️ إرسال في الخاص</button>'
++'<h3>⚙️ أمر</h3>'
++'<button onclick="setRank(\'أدمن 👑\');refreshPerson()">⬆️ ترقية أدمن</button>'
++'<button onclick="setRank(\'مشرف 🛡️\');refreshPerson()">⬆️ ترقية مشرف</button>'
++'<button onclick="setRank(\'مميز ⭐\');refreshPerson()">⬆️ ترقية مميز</button>'
++'<button onclick="setRank(\'عضو\');refreshPerson()">⬇️ تنزيل عضو</button>'
++'<button onclick="punish(\'كتم 🔇\')">🔇 كتم</button>'
++'<button onclick="punish(\'طرد 🚪\')">🚪 طرد</button>'
++'<button onclick="punish(\'حظر ⛔\')">⛔ حظر</button>'
++'<button onclick="closePanels()">إغلاق</button>';
+document.body.appendChild(prof);
+
+function picOf(p){
+ if(p.name==me.name&&myPicHTML)return myPicHTML;
+ return p.pic;
+}
+function refreshPerson(){
+ var p=selected;
+ el('personInfo').innerHTML='<div style="text-align:center">'
+ +(isAdmin(p.rank)?'<div style="font-size:28px">👑</div>':'')
+ +'<div class="avatar '+(isAdmin(p.rank)?'frame':'')+'" style="width:80px;height:80px;font-size:42px;overflow:hidden">'+picOf(p)+'</div>'
+ +'<h3>'+p.name+'</h3><span class="rank">'+p.rank+'</span></div>'
+ +'<div class="item">❤️ عدد اللايكات: <b>'+(p.likes||0)+'</b></div>'
+ +'<div class="item">🌐 معلومات الـIP: <b>'+(p.ip||'غير متاح')+'</b></div>'
+ +'<div class="item">👥 عنده حساب آخر؟ <b>'+(p.other||'غير معروف')+'</b></div>';
+}
+function openPerson(p){
+ selected=p;refreshPerson();show('personProfile');
+}
+function sendToPerson(){
+ var v=el('personPrivate').value.trim();if(!v)return;
+ var d=document.createElement('div');d.className='item';
+ d.innerHTML='✉️ <b>انت إلى '+selected.name+':</b> '+clean(v);
+ el('privateList').appendChild(d);
+ el('personPrivate').value='';
+ alert('اتبعتت لـ '+selected.name+' في الخاص ✉️');
+}
+drawUsers=function(){
+ var all=[{name:me.name,rank:me.rank,pic:me.pic,likes:500,ip:'IP بتاعك انت',other:'لا يوجد'}].concat(people);
+ el('users').innerHTML='<b>المتواجدين ('+all.length+')</b>';
+ all.forEach(function(p){
+  var d=document.createElement('div');
+  d.className='user';
+  d.innerHTML=(isAdmin(p.rank)?'<span class="crown">👑</span>':'')
+  +'<div class="avatar '+(isAdmin(p.rank)?'frame':'')+'" style="overflow:hidden">'+picOf(p)+'</div>'
+  +p.name+'<br><span class="rank">'+p.rank+'</span>';
+  d.onclick=function(){openPerson(p)};
+  el('users').appendChild(d);
+ });
+};
+add=function(t,name,rank,pic){
+ var d=document.createElement('div');
+ d.className='msg'+(name==me.name?' me':'');
+ var cls=name==me.name&&me.shiny?'shiny':'';
+ var shownPic=name==me.name&&myPicHTML?myPicHTML:pic;
+ d.innerHTML='<div class="avatar '+(isAdmin(rank)?'frame':'')+'" style="overflow:hidden">'+shownPic+'</div>'
+ +'<div class="bubble"><b class="'+cls+'">'+name+'</b> <span class="rank">'+rank+'</span><br>'+clean(t)+'</div>';
+ el('msgs').appendChild(d);el('msgs').scrollTop=99999;
+};
+changePic=function(e){
+ var r=new FileReader();
+ r.onload=function(){
+  myPicHTML='<img src="'+r.result+'">';
+  el('myPic').innerHTML=myPicHTML;
+  el('coverPic').innerHTML=myPicHTML;
+  drawUsers();
+  sys('غيّر '+me.name+' صورته الشخصية 📸');
+ };
+ r.readAsDataURL(e.target.files[0]);
+};
+  </script>
 </body>
 </html>
