@@ -7,111 +7,82 @@
 <style>
 *{box-sizing:border-box;font-family:Tahoma,Arial}
 body{margin:0;background:#12001f;color:#fff}
-#home{min-height:100dvh;background:linear-gradient(#2a004dcc,#12001ff2),url('start.jpg') center/cover;display:flex;flex-direction:column}
-header{padding:14px 16px;font-size:20px;font-weight:bold;display:flex;justify-content:space-between;background:linear-gradient(90deg,#3b0066,#7b00cc);box-shadow:0 0 20px #a020f0}
-.hero{flex:1;display:flex;align-items:flex-end;padding:18px}
-.card{width:100%;max-width:430px;margin:auto;background:rgba(30,0,51,.92);border:1px solid #a020f0;border-radius:24px;padding:22px;text-align:center;box-shadow:0 0 25px #7b00cc}
-.logo{width:70px;height:70px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#a020f0,#3b0066);display:flex;align-items:center;justify-content:center;font-size:34px}
-h1{font-size:27px;margin:12px 0 6px;color:#e9b8ff}
-.card p{color:#d8bfff;line-height:1.8;font-size:15px}
-.btn{width:100%;border:0;border-radius:14px;padding:15px;margin:6px 0;font-size:18px;font-weight:bold;color:#fff}
-.green{background:#7b00cc;box-shadow:0 0 15px #a020f0}.dark{background:#2a004d;border:1px solid #a020f0}.gold{background:linear-gradient(90deg,#b8860b,#ffd700);color:#000}
-input{width:100%;padding:13px;border:1px solid #a020f0;border-radius:12px;margin:5px 0;font-size:16px;background:#1e0033;color:#fff}
-.feat{display:flex;justify-content:space-around;color:#c99aff;font-size:13px;margin-top:14px}
-#app{display:none;height:100dvh;flex-direction:column;background:linear-gradient(rgba(18,0,31,.88),rgba(18,0,31,.95)),url('start.jpg') center/cover}
-#top{background:linear-gradient(90deg,#3b0066,#7b00cc);padding:8px 6px;display:flex;align-items:center;gap:5px;box-shadow:0 0 18px #a020f0;z-index:2}
+input{width:100%;padding:13px;margin:6px 0;border:1px solid #a020f0;border-radius:12px;background:#1e0033;color:#fff;font-size:16px}
+#home{min-height:100dvh;display:flex;align-items:center;justify-content:center;background:linear-gradient(#2a004dcc,#12001ff2),url('start.jpg') center/cover;padding:18px}
+.card{width:100%;max-width:400px;background:rgba(30,0,51,.94);border:1px solid #a020f0;border-radius:24px;padding:24px;text-align:center;box-shadow:0 0 25px #7b00cc}
+.card h1{color:#e9b8ff}
+.btn{width:100%;padding:15px;margin:6px 0;border:0;border-radius:14px;background:#7b00cc;color:#fff;font-size:18px;font-weight:bold}
+.gold{background:linear-gradient(90deg,#b8860b,#ffd700);color:#000}
+#app{display:none;height:100dvh;flex-direction:column;background:linear-gradient(rgba(18,0,31,.9),rgba(18,0,31,.96)),url('start.jpg') center/cover}
+#top{display:flex;align-items:center;gap:5px;padding:8px 6px;background:linear-gradient(90deg,#3b0066,#7b00cc)}
+.icon{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:#1e0033;color:#fff;font-size:19px;position:relative}
+.icon b{position:absolute;top:-3px;left:-3px;width:18px;height:18px;border-radius:50%;background:#ea0038;font-size:11px;line-height:18px}
 #myPicWrap{position:relative;flex:none}
-#myPic{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#b8860b);display:flex;align-items:center;justify-content:center;font-size:25px;overflow:hidden;border:2px solid #ffd700}
-#myPic img{width:100%;height:100%;object-fit:cover}
-.crownFrame{position:absolute;top:-14px;right:8px;font-size:20px;filter:drop-shadow(0 0 5px #ffd700)}
-.frameGold{box-shadow:0 0 0 3px #ffd700,0 0 18px #ffd700}
-#myName{font-size:16px}
-.shiny{background:linear-gradient(90deg,#ffd700,#fff,#ff00cc,#00e5ff,#ffd700);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 1.5s linear infinite}
-@keyframes shine{to{background-position:200% center}}
+#myPic{width:46px;height:46px;border-radius:50%;background:#3b0066;border:2px solid #ffd700;display:flex;align-items:center;justify-content:center;font-size:25px;overflow:hidden}
+#myPic img,#coverPic img{width:100%;height:100%;object-fit:cover}
+.crown{position:absolute;top:-15px;right:9px;font-size:20px}
+.frame{box-shadow:0 0 0 3px #ffd700,0 0 18px #ffd700}
 #myRank{color:#ffd700;font-size:12px}
-.coins{color:#fbbf24;font-size:12px}
-.icon{width:40px;height:40px;border:0;border-radius:50%;background:#1e0033;color:#fff;font-size:19px;flex:none;position:relative}
-.icon b{position:absolute;top:-3px;left:-3px;background:#ea0038;border-radius:50%;width:18px;height:18px;font-size:11px;line-height:18px}
-#ownerCard{display:none;background:linear-gradient(90deg,#8a6d00,#ffd700,#8a6d00);color:#000;margin:8px;padding:10px;border-radius:12px;text-align:center;font-weight:bold;box-shadow:0 0 18px #ffd700}
-#newsBar{background:#1e0033;color:#ffd700;padding:7px;overflow:hidden;white-space:nowrap;font-size:14px;border-bottom:1px solid #a020f0}
+.shiny{background:linear-gradient(90deg,#ffd700,#fff,#ff00cc,#00e5ff,#ffd700);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+#ownerCard{display:none;margin:8px;padding:10px;border-radius:12px;text-align:center;font-weight:bold;color:#000;background:linear-gradient(90deg,#8a6d00,#ffd700,#8a6d00)}
+#newsBar{padding:7px;background:#1e0033;color:#ffd700;overflow:hidden;white-space:nowrap}
 #newsBar span{display:inline-block;animation:move 18s linear infinite}
 @keyframes move{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 #main{flex:1;display:flex;overflow:hidden}
-#users{width:92px;background:rgba(30,0,51,.95);overflow:auto;border-left:1px solid #a020f0;padding:8px 5px}
-#users>b{display:block;text-align:center;color:#c99aff;font-size:12px;margin-bottom:8px}
-.user{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:12px;font-size:12px;text-align:center;background:#2a004d;margin:6px 0;position:relative}
-.avatar{width:42px;height:42px;border-radius:50%;background:#3b0066;display:flex;align-items:center;justify-content:center;font-size:23px;border:2px solid #a020f0;position:relative}
-.rank{font-size:10px;padding:2px 7px;border-radius:10px;background:#12001f;color:#ffd700;font-weight:bold}
+#users{width:92px;overflow:auto;padding:8px 5px;background:rgba(30,0,51,.95);border-left:1px solid #a020f0}
+#users>b{display:block;text-align:center;color:#c99aff;font-size:12px}
+.user{position:relative;margin:8px 0;padding:9px 2px;border-radius:12px;background:#2a004d;text-align:center;font-size:12px}
+.avatar{width:42px;height:42px;margin:auto;border-radius:50%;background:#3b0066;border:2px solid #a020f0;display:flex;align-items:center;justify-content:center;font-size:23px}
+.rank{display:inline-block;padding:2px 7px;border-radius:10px;background:#12001f;color:#ffd700;font-size:10px;font-weight:bold}
 #msgs{flex:1;overflow:auto;padding:12px 10px}
-.msg{display:flex;gap:8px;margin:13px 0;align-items:flex-start}
-.msg .avatar{width:38px;height:38px;font-size:20px;flex:none}
-.bubble{background:#2a004d;padding:8px 12px;border-radius:4px 14px 14px 14px;max-width:86%;box-shadow:0 0 10px #7b00cc66;line-height:1.6;font-size:15px}
+.msg{display:flex;gap:8px;margin:13px 0}
+.msg .avatar{width:38px;height:38px;flex:none;font-size:20px}
 .me{flex-direction:row-reverse}
-.me .bubble{background:#5b0099;border-radius:14px 4px 14px 14px}
-.name{font-weight:bold;font-size:14px}
-.time{color:#c99aff;font-size:11px;margin-right:6px}
-.sys{text-align:center;margin:12px auto;background:#1e0033;color:#ffd700;padding:7px 12px;border-radius:10px;font-size:13px;width:fit-content;max-width:95%}
-.msg img{max-width:180px;border-radius:10px;display:block;margin-top:5px}
-#bar{display:flex;gap:7px;padding:9px;background:#1e0033;align-items:center}
-#txt{flex:1;margin:0;border-radius:24px;background:#2a004d;padding:14px 16px}
-.round{width:48px;height:48px;border:0;border-radius:50%;background:#7b00cc;color:#fff;font-size:20px;flex:none;box-shadow:0 0 12px #a020f0}
+.bubble{max-width:86%;padding:8px 12px;border-radius:14px;background:#2a004d;line-height:1.6}
+.me .bubble{background:#5b0099}
+.sys{width:fit-content;max-width:95%;margin:12px auto;padding:7px 12px;border-radius:10px;background:#1e0033;color:#ffd700;font-size:13px;text-align:center}
+#bar{display:flex;gap:7px;padding:9px;background:#1e0033}
+#txt{flex:1;margin:0;border-radius:24px;background:#2a004d}
+.round{width:48px;height:48px;flex:none;border:0;border-radius:50%;background:#7b00cc;color:#fff;font-size:20px}
 .plain{background:#2a004d}
 #bottomNav{display:flex;background:#1e0033;border-top:1px solid #a020f0}
-#bottomNav button{flex:1;background:#1e0033;color:#fff;border:0;padding:11px 2px;font-size:14px;font-weight:bold}
-.panel{display:none;position:fixed;inset:auto 0 0 0;max-height:84dvh;overflow:auto;background:#1e0033;color:#fff;border-radius:22px 22px 0 0;padding:20px;z-index:9;border-top:2px solid #a020f0;box-shadow:0 -5px 25px #7b00cc}
+#bottomNav button{flex:1;padding:12px 2px;border:0;background:#1e0033;color:#fff;font-size:14px;font-weight:bold}
+.panel{display:none;position:fixed;left:0;right:0;bottom:0;max-height:84dvh;overflow:auto;padding:20px;background:#1e0033;border-top:2px solid #a020f0;border-radius:22px 22px 0 0;z-index:9}
 .panel button{width:100%;padding:14px;margin:5px 0;border:0;border-radius:12px;background:#2a004d;color:#fff;font-size:16px;font-weight:bold;text-align:right}
-.report,.newsItem,.privateItem{border:1px solid #a020f0;border-radius:12px;padding:12px;margin:8px 0;background:#2a004d;line-height:1.7}
+.item{margin:8px 0;padding:12px;border:1px solid #a020f0;border-radius:12px;background:#2a004d;line-height:1.7}
 .emos{font-size:34px;display:flex;flex-wrap:wrap;gap:12px}
-.emos span{animation:bounce 1s infinite alternate;cursor:pointer}
-@keyframes bounce{to{transform:translateY(-6px)}}
-canvas{border:1px solid #a020f0;border-radius:14px;width:100%;touch-action:none;background:#fff}
-#cover{height:130px;border-radius:16px;background:linear-gradient(135deg,#7b00cc,#12001f);background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:center;margin-bottom:10px;border:1px solid #a020f0}
-#coverPic{width:78px;height:78px;border-radius:50%;background:#3b0066;border:3px solid #ffd700;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden;transform:translateY(28px);position:relative}
-#coverPic img{width:100%;height:100%;object-fit:cover}
-#refresh{display:none;position:fixed;inset:0;background:#12001f;z-index:99;align-items:center;justify-content:center;flex-direction:column;font-size:20px}
-.spin{font-size:55px;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+#cover{height:130px;border:1px solid #a020f0;border-radius:16px;background:linear-gradient(135deg,#7b00cc,#12001f);background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:center}
+#coverPic{width:78px;height:78px;border-radius:50%;background:#3b0066;border:3px solid #ffd700;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden;transform:translateY(28px)}
 </style>
-<script>
-function toggle(id){var e=document.getElementById(id);e.style.display=e.style.display=='none'?'block':'none'}
-</script>
 </head>
-<body>
-<div id="refresh"><div class="spin">🔄</div><p id="refreshTxt">جاري تحديث الصفحة...</p></div>
-
-<div id="home">
-<header><span>☰</span><span>👑 شات يوسف الكوماندا</span><span>💬</span></header>
-<section class="hero"><div class="card">
-<div class="logo">👑</div>
+<body><div id="home"><div class="card">
+<div style="font-size:55px">👑</div>
 <h1>شات يوسف الكوماندا</h1>
-<p>أهلاً وسهلاً بكم، مكانكم للدردشة والتعارف والتواصل مع الأصدقاء في أجواء آمنة وممتعة.</p>
-<button class="btn green" onclick="enter('زائر','زائر')">دخول الزوار ‹</button>
-<button class="btn dark" onclick="toggle('loginBox')">👤 دخول الأعضاء</button>
-<button class="btn gold" onclick="toggle('regBox')">✉️ التسجيل بالبريد</button>
+<p>أهلاً بكم في الشات 💜</p>
+<button class="btn" onclick="enter('زائر','زائر')">دخول الزوار</button>
+<button class="btn" onclick="toggleBox('loginBox')">👤 دخول الأعضاء</button>
 <div id="loginBox" style="display:none">
 <input id="loginName" placeholder="الاسم">
 <input id="loginPass" type="password" placeholder="الباسورد">
-<input id="loginNick" placeholder="الاسم المستعار">
 <input id="loginAge" type="number" placeholder="العمر">
-<button class="btn green" onclick="memberLogin()">دخول</button>
+<button class="btn gold" onclick="memberLogin()">دخول</button>
 </div>
+<button class="btn gold" onclick="toggleBox('regBox')">✉️ التسجيل بالبريد</button>
 <div id="regBox" style="display:none">
 <input id="regName" placeholder="الاسم">
-<input id="regNick" placeholder="الاسم المستعار">
 <input id="regAge" type="number" placeholder="العمر">
 <input placeholder="البريد الإلكتروني">
 <input type="password" placeholder="كلمة السر">
-<button class="btn green" onclick="regLogin()">إنشاء حساب والدخول</button>
+<button class="btn" onclick="regLogin()">إنشاء حساب والدخول</button>
 </div>
-<div class="feat"><span>⚡ تواصل سريع</span><span>🛡️ خصوصية</span><span>👥 دردشة جماعية</span></div>
-</div></section>
-</div>
+</div></div>
 
 <div id="app">
 <div id="top">
 <button class="icon" id="reportsBtn" style="display:none" onclick="show('reportsBox')">🚩<b>3</b></button>
-<div id="myPicWrap" onclick="show('profile')"><div id="myPic">👑</div><span class="crownFrame" id="myCrown" style="display:none">👑</span></div>
-<div style="flex:1;min-width:70px"><b id="myName"></b><br><span id="myRank"></span> <span class="coins">🪙 <span id="coins">250</span></span></div>
+<div id="myPicWrap" onclick="show('profile')"><div id="myPic">👑</div><span class="crown" id="myCrown" style="display:none">👑</span></div>
+<div style="flex:1;min-width:65px"><b id="myName"></b><br><span id="myRank"></span> 🪙<span id="coins">250</span></div>
 <button class="icon" onclick="show('privateBox')">✉️<b>2</b></button>
 <button class="icon" onclick="show('likesBox')">❤️<b>5</b></button>
 <button class="icon" id="panelBtn" style="display:none" onclick="show('controlPanel')">⚙️</button>
@@ -121,13 +92,12 @@ function toggle(id){var e=document.getElementById(id);e.style.display=e.style.di
 <div id="newsBar"><span id="newsTxt">📢 أهلاً بكم في شات يوسف الكوماندا</span></div>
 <div id="main"><div id="users"></div><div id="msgs"></div></div>
 <div id="bar">
-<button class="round plain" onclick="show('plusBox')">＋</button>
 <button class="round plain" onclick="show('emoBox')">😀</button>
 <input id="txt" placeholder="اكتب رسالة..." onkeydown="if(event.key=='Enter')send()">
 <button class="round" onclick="send()">➤</button>
 </div>
 <div id="bottomNav">
-<button onclick="show('rooms')">🚪 الغرف</button>
+<button onclick="show('rooms')">🌍 الغرف</button>
 <button onclick="show('privateBox')">✉️ الخاص</button>
 <button onclick="show('likesBox')">❤️ الإشعارات</button>
 <button onclick="show('newsBox')">📰 الأخبار</button>
@@ -135,7 +105,7 @@ function toggle(id){var e=document.getElementById(id);e.style.display=e.style.di
 </div>
 </div>
 
-<div class="panel" id="rooms"><h3>🚪 الغرف</h3>
+<div class="panel" id="rooms"><h3>🌍 الغرف</h3>
 <button onclick="joinRoom('🇪🇬 غرفة مصر')">🇪🇬 غرفة مصر</button>
 <button onclick="joinRoom('🇸🇦 غرفة السعودية')">🇸🇦 غرفة السعودية</button>
 <button onclick="joinRoom('🇦🇪 غرفة الإمارات')">🇦🇪 غرفة الإمارات</button>
@@ -147,76 +117,60 @@ function toggle(id){var e=document.getElementById(id);e.style.display=e.style.di
 <button onclick="joinRoom('👑 غرفة الإدارة')">👑 غرفة الإدارة</button>
 <button onclick="closePanels()">إغلاق</button></div>
 
-<div class="panel" id="privateBox"><h3>✉️ الرسائل الخاصة</h3>
-<div class="privateItem">👩 <b>سارة:</b> أهلاً بيك في الشات 👋</div>
-<div class="privateItem">👨 <b>أحمد:</b> منور يا كوماندا 🔥</div>
+<div class="panel" id="privateBox"><h3>✉️ الخاص</h3>
+<div id="privateList">
+<div class="item">👩 <b>سارة:</b> أهلاً بيك 👋</div>
+<div class="item">👨 <b>أحمد:</b> منور يا كوماندا 🔥</div>
+</div>
 <input id="privateText" placeholder="اكتب رسالة خاصة...">
-<button onclick="sendPrivate()">إرسال الخاص</button>
+<button onclick="sendPrivate()">إرسال</button>
 <button onclick="closePanels()">إغلاق</button></div>
 
 <div class="panel" id="likesBox"><h3>❤️ اللايكات والإشعارات</h3>
-<div class="privateItem">❤️ سارة عملت لايك لرسالتك</div>
-<div class="privateItem">❤️ أحمد عمل لايك لصورتك</div>
-<div class="privateItem">🔔 محمود دخل الغرفة</div>
-<div class="privateItem">🔔 عندك إشعار جديد من الإدارة</div>
+<div class="item">❤️ سارة عملت لايك لرسالتك</div>
+<div class="item">❤️ أحمد عمل لايك لصورتك</div>
+<div class="item">🔔 محمود دخل الغرفة</div>
 <button onclick="closePanels()">إغلاق</button></div>
 
 <div class="panel" id="newsBox"><h3>📰 الأخبار</h3>
-<div id="newsList"><div class="newsItem">📢 أهلاً بكم في شات يوسف الكوماندا</div></div>
+<div id="newsList"><div class="item">📢 أهلاً بكم في شات يوسف الكوماندا</div></div>
 <input id="newsInput" placeholder="اكتب خبر جديد...">
 <button onclick="postNews()">نشر الخبر</button>
 <button onclick="closePanels()">إغلاق</button></div>
 
-<div class="panel" id="controlPanel"><h3>⚙️ لوحة تحكم المالك</h3>
-<input id="newEmoji" placeholder="حط إيموشن جديد 😎">
-<button onclick="addEmoji()">➕ إضافة إيموشن</button>
-<input id="badWord" placeholder="كلمة سيئة عايز تحجبها">
-<button onclick="addBad()">🚫 حجب الكلمة وتحويلها ***</button>
-<input id="annText" placeholder="اكتب إعلان للكل">
-<button onclick="announce()">📢 نشر الإعلان</button>
-<p>للترقية أو الكتم أو الطرد أو الحظر: دوس على اسم أي عضو</p>
+<div class="panel" id="reportsBox"><h3>🚩 البلاغات - للإدارة بس</h3>
+<div class="item">🚨 بلاغ من سارة ضد زائر123: إزعاج</div>
+<div class="item">🚨 بلاغ من أحمد ضد محمود: كلام خارج</div>
 <button onclick="closePanels()">إغلاق</button></div>
 
-<div class="panel" id="reportsBox"><h3>🚩 البلاغات - للإدارة بس</h3>
-<div class="report">🚨 بلاغ من سارة ضد زائر123: إزعاج في العام</div>
-<div class="report">🚨 بلاغ من أحمد ضد محمود: كلام خارج</div>
-<div class="report">🚨 بلاغ من زائر123 ضد أحمد: سبام</div>
+<div class="panel" id="controlPanel"><h3>⚙️ لوحة تحكم المالك</h3>
+<input id="newEmoji" placeholder="إيموشن جديد 😎">
+<button onclick="addEmoji()">➕ إضافة إيموشن</button>
+<input id="badWord" placeholder="كلمة سيئة عايز تحجبها">
+<button onclick="addBad()">🚫 حجبها وتحويلها ***</button>
+<input id="annText" placeholder="إعلان للكل">
+<button onclick="announce()">📢 نشر الإعلان</button>
+<p>للترقية والطرد دوس على اسم العضو</p>
 <button onclick="closePanels()">إغلاق</button></div>
 
 <div class="panel" id="profile"><h3>بروفايلي</h3>
 <div id="cover"><div id="coverPic">👑</div></div>
-<div style="height:32px"></div>
-<label>🖼️ تغيير صورة الغلاف <input type="file" accept="image/*" onchange="changeCover(event)"></label>
-<label>👤 تغيير الصورة الشخصية <input type="file" accept="image/*" onchange="changePic(event)"></label>
-<input id="newName" placeholder="الاسم المستعار الجديد">
+<div style="height:34px"></div>
+<label>🖼️ صورة الغلاف <input type="file" accept="image/*" onchange="changeCover(event)"></label>
+<label>👤 الصورة الشخصية <input type="file" accept="image/*" onchange="changePic(event)"></label>
+<input id="newName" placeholder="الاسم الجديد">
 <input id="newAge" type="number" placeholder="العمر">
 <label>🎨 لون اسمي <input id="newColor" type="color" value="#ffd700"></label>
-<button onclick="toggleShiny()">✨ تشغيل / إيقاف الاسم اللامع</button>
-<button onclick="saveProfile()">حفظ البروفايل</button>
-<button onclick="show('roomSet')">⚙️ إعدادات الغرفة</button>
+<button onclick="toggleShiny()">✨ الاسم اللامع تشغيل / إيقاف</button>
+<button onclick="saveProfile()">حفظ</button>
 <button onclick="closePanels()">إغلاق</button></div>
 
-<div class="panel" id="roomSet"><h3>إعدادات الغرفة</h3>
-<label>تغيير صورة العام <input type="file" accept="image/*" onchange="changeBg(event)"></label>
-<button onclick="closePanels()">إغلاق</button></div>
-
-<div class="panel" id="store"><h3>🛒 المتجر</h3><p>رتبة مميز = 100 كوين</p>
+<div class="panel" id="store"><h3>🛒 المتجر</h3>
 <button onclick="buy()">شراء مميز ⭐ بـ 100 كوين</button>
 <button onclick="closePanels()">إغلاق</button></div>
 
-<div class="panel" id="emoBox"><h3>إيموشنات متحركة</h3><div class="emos" id="emos"></div>
-<button onclick="closePanels()">إغلاق</button></div>
-
-<div class="panel" id="plusBox"><h3>＋ إضافات</h3>
-<button onclick="yt()">▶️ بحث يوتيوب</button>
-<button onclick="show('drawBox')">✏️ رسم يدوي على العام</button>
-<label>🖼️ تنزيل صورة على العام <input type="file" accept="image/*" onchange="sendImg(event)"></label>
-<button onclick="closePanels()">إغلاق</button></div>
-
-<div class="panel" id="drawBox"><h3>ارسم هنا</h3>
-<canvas id="cv" width="350" height="260"></canvas>
-<button onclick="sendDraw()">إرسال الرسمة للعام</button>
-<button onclick="ctx.clearRect(0,0,350,260)">مسح</button>
+<div class="panel" id="emoBox"><h3>😀 الإيموشنات</h3>
+<div class="emos" id="emos"></div>
 <button onclick="closePanels()">إغلاق</button></div>
 
 <div class="panel" id="modBox"><h3 id="modTitle"></h3>
@@ -229,83 +183,156 @@ function toggle(id){var e=document.getElementById(id);e.style.display=e.style.di
 <button onclick="punish('طرد 🚪')">طرد</button>
 <button onclick="punish('حظر ⛔')">حظر</button>
 <button onclick="closePanels()">إغلاق</button></div>
-
 <script>
-var me={name:'',rank:'زائر',color:'#ffd700',age:'',coins:250,room:'🇪🇬 غرفة مصر',pic:'👑',shiny:false};
-var people=[{name:'أحمد',rank:'عضو',pic:'👨'},{name:'سارة',rank:'مميز ⭐',pic:'👩'},{name:'محمود',rank:'مشرف 🛡️',pic:'🧑'},{name:'زائر123',rank:'زائر',pic:'👤'}];
+var me={name:'',rank:'زائر',age:'',coins:250,color:'#ffd700',shiny:false,room:'🇪🇬 غرفة مصر',pic:'👑'};
+var people=[
+{name:'أحمد',rank:'عضو',pic:'👨'},
+{name:'سارة',rank:'مميز ⭐',pic:'👩'},
+{name:'محمود',rank:'مشرف 🛡️',pic:'🧑'},
+{name:'زائر123',rank:'زائر',pic:'👤'}
+];
 var selected=null;
 var bad=JSON.parse(localStorage.getItem('badWords')||'[]');
 var myEmojis=JSON.parse(localStorage.getItem('myEmojis')||'[]');
 function el(id){return document.getElementById(id)}
+function toggleBox(id){el(id).style.display=el(id).style.display=='block'?'none':'block'}
 function show(id){closePanels();el(id).style.display='block'}
 function closePanels(){var p=document.querySelectorAll('.panel');for(var i=0;i<p.length;i++)p[i].style.display='none'}
-function clean(t){bad.forEach(function(w){if(w)t=t.split(w).join('***')});return t}
+function clean(t){for(var i=0;i<bad.length;i++){if(bad[i])t=t.split(bad[i]).join('***')}return t}
 function isAdmin(r){return r=='مالك'||r.indexOf('أدمن')>-1||r.indexOf('إدارة')>-1}
-function memberLogin(){me.age=el('loginAge').value;var owner=el('loginPass').value=='yusuf123';enter(owner?'يوسف الكوماندا':(el('loginNick').value||el('loginName').value||'عضو'),owner?'مالك':'عضو')}
-function regLogin(){me.age=el('regAge').value;enter(el('regNick').value||el('regName').value||'عضو','عضو')}
-function checkAdmin(){
- el('reportsBtn').style.display=isAdmin(me.rank)?'block':'none';
- el('panelBtn').style.display=me.rank=='مالك'?'block':'none';
- el('ownerCard').style.display=me.rank=='مالك'?'block':'none';
- el('myCrown').style.display=isAdmin(me.rank)?'block':'none';
- el('myPic').className=isAdmin(me.rank)?'frameGold':'';
+function memberLogin(){
+ me.age=el('loginAge').value;
+ if(el('loginPass').value=='yusuf123')enter('يوسف الكوماندا','مالك');
+ else enter(el('loginName').value||'عضو','عضو');
 }
-function rankColor(r){
- if(r=='مالك')return '#ffd700';
- if(r.indexOf('أدمن')>-1)return '#f87171';
- if(r.indexOf('إدارة')>-1)return '#e9b8ff';
- if(r.indexOf('مشرف')>-1)return '#38bdf8';
- if(r.indexOf('مميز')>-1)return '#fb923c';
- return '#c99aff';
-}
+function regLogin(){me.age=el('regAge').value;enter(el('regName').value||'عضو','عضو')}
 function enter(name,rank){
  me.name=name;me.rank=rank;me.pic=rank=='زائر'?'👤':'👑';
- el('home').style.display='none';el('app').style.display='flex';
- el('myName').textContent=name;el('myName').style.color=me.color;
- el('myRank').textContent=rank+(me.age?' · العمر '+me.age:'');
- el('myPic').textContent=me.pic;el('coverPic').textContent=me.pic;
- checkAdmin();drawUsers();
+ el('home').style.display='none';
+ el('app').style.display='flex';
+ el('myName').textContent=name;
+ el('myName').style.color=me.color;
+ el('myRank').textContent=rank+(me.age?' · '+me.age:'');
+ el('myPic').textContent=me.pic;
+ el('coverPic').textContent=me.pic;
+ el('reportsBtn').style.display=isAdmin(rank)?'block':'none';
+ el('panelBtn').style.display=rank=='مالك'?'block':'none';
+ el('ownerCard').style.display=rank=='مالك'?'block':'none';
+ el('myCrown').style.display=isAdmin(rank)?'block':'none';
+ el('myPic').className=isAdmin(rank)?'frame':'';
+ drawUsers();
  sys('انضم إلى '+me.room+' '+rank+' '+name);
  add('أهلاً بيك في '+me.room+' 👋','سارة','مميز ⭐','👩');
  add('منور الشات يا '+name+' 🔥','أحمد','عضو','👨');
 }
 function drawUsers(){
- var u=el('users');u.innerHTML='<b>المتواجدين ('+(people.length+1)+')</b>';
  var all=[{name:me.name,rank:me.rank,pic:me.pic}].concat(people);
+ el('users').innerHTML='<b>المتواجدين ('+all.length+')</b>';
  all.forEach(function(p){
-  var d=document.createElement('div');d.className='user';
-  d.innerHTML=(isAdmin(p.rank)?'<span class="crownFrame">👑</span>':'')+'<div class="avatar '+(isAdmin(p.rank)?'frameGold':'')+'">'+p.pic+'</div><span style="color:'+rankColor(p.rank)+'">'+p.name+'</span><span class="rank">'+p.rank+'</span>';
+  var d=document.createElement('div');
+  d.className='user';
+  d.innerHTML=(isAdmin(p.rank)?'<span class="crown">👑</span>':'')+'<div class="avatar '+(isAdmin(p.rank)?'frame':'')+'">'+p.pic+'</div>'+p.name+'<br><span class="rank">'+p.rank+'</span>';
   d.onclick=function(){selected=p;el('modTitle').textContent='التحكم في '+p.name;show('modBox')};
-  u.appendChild(d);
+  el('users').appendChild(d);
  });
 }
-function sys(t){var d=document.createElement('div');d.className='sys';d.textContent=clean(t);el('msgs').appendChild(d);el('msgs').scrollTop=99999}
-function add(t,name,rank,pic,img){
- var d=document.createElement('div');
- d.className='msg'+(name==me.name?' me':'');
- var time=new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
- var nameCls=(name==me.name&&me.shiny)?'name shiny':'name';
- d.innerHTML='<div class="avatar '+(isAdmin(rank)?'frameGold':'')+'">'+(pic||'👤')+'</div><div class="bubble"><span class="'+nameCls+'" style="color:'+(name==me.name?me.color:rankColor(rank))+'">'+name+'</span> <span class="rank">'+rank+'</span><span class="time">'+time+'</span><br>'+(img?'<img src="'+img+'">':clean(t))+'</div>';
+function sys(t){
+ var d=document.createElement('div');d.className='sys';d.textContent=clean(t);
  el('msgs').appendChild(d);el('msgs').scrollTop=99999;
 }
-function send(){var v=el('txt').value;if(!v.trim())return;add(v,me.name,me.rank,me.pic);el('txt').value=''}
+function add(t,name,rank,pic){
+ var d=document.createElement('div');
+ d.className='msg'+(name==me.name?' me':'');
+ var cls=name==me.name&&me.shiny?'shiny':'';
+ d.innerHTML='<div class="avatar '+(isAdmin(rank)?'frame':'')+'">'+pic+'</div><div class="bubble"><b class="'+cls+'">'+name+'</b> <span class="rank">'+rank+'</span><br>'+clean(t)+'</div>';
+ el('msgs').appendChild(d);el('msgs').scrollTop=99999;
+}
+function send(){
+ var v=el('txt').value.trim();if(!v)return;
+ add(v,me.name,me.rank,me.pic);el('txt').value='';
+}
 function joinRoom(r){me.room=r;closePanels();sys('انضم إلى '+r+' '+me.rank+' '+me.name)}
 function sendPrivate(){
  var v=el('privateText').value.trim();if(!v)return;
- var d=document.createElement('div');d.className='privateItem';
+ var d=document.createElement('div');d.className='item';
  d.innerHTML='👑 <b>انت:</b> '+clean(v);
- el('privateBox').insertBefore(d,el('privateText'));el('privateText').value='';
+ el('privateList').appendChild(d);el('privateText').value='';
 }
 function postNews(){
- if(!isAdmin(me.rank))return alert('الأخبار للإدارة بس');
+ if(!isAdmin(me.rank)){alert('الأخبار للإدارة بس');return}
  var v=el('newsInput').value.trim();if(!v)return;
- var d=document.createElement('div');d.className='newsItem';d.textContent='📰 '+v;
- el('newsList').prepend(d);el('newsTxt').textContent='📢 '+v;el('newsInput').value='';
- sys('📰 خبر جديد: '+v);
+ var d=document.createElement('div');d.className='item';d.textContent='📰 '+v;
+ el('newsList').prepend(d);
+ el('newsTxt').textContent='📢 '+v;
+ el('newsInput').value='';sys('📰 خبر جديد: '+v);
 }
-function toggleShiny(){me.shiny=!me.shiny;el('myName').className=me.shiny?'shiny':'';alert(me.shiny?'الاسم اللامع اشتغل ✨':'الاسم اللامع وقف')}
+function toggleShiny(){
+ me.shiny=!me.shiny;
+ el('myName').className=me.shiny?'shiny':'';
+ alert(me.shiny?'الاسم اللامع اشتغل ✨':'الاسم اللامع وقف');
+}
 function saveProfile(){
- var old=me.name;
  if(el('newName').value&&me.rank!='مالك')me.name=el('newName').value;
- me.age=el('newAge').value||me.age;me.color=el('newColor').value;
- el('myName').textContent=me.name;el('myName'
+ me.age=el('newAge').value||me.age;
+ me.color=el('newColor').value;
+ el('myName').textContent=me.name;
+ el('myName').style.color=me.color;
+ el('myRank').textContent=me.rank+(me.age?' · '+me.age:'');
+ drawUsers();closePanels();sys('تم حفظ بروفايل '+me.name);
+}
+function changePic(e){
+ var r=new FileReader();
+ r.onload=function(){el('myPic').innerHTML='<img src="'+r.result+'">';el('coverPic').innerHTML='<img src="'+r.result+'">'};
+ r.readAsDataURL(e.target.files[0]);
+}
+function changeCover(e){
+ var r=new FileReader();
+ r.onload=function(){el('cover').style.backgroundImage='url('+r.result+')'};
+ r.readAsDataURL(e.target.files[0]);
+}
+function addEmoji(){
+ var e=el('newEmoji').value.trim();if(!e)return;
+ myEmojis.push(e);localStorage.setItem('myEmojis',JSON.stringify(myEmojis));
+ drawEmojis();el('newEmoji').value='';alert('اتضاف '+e);
+}
+function addBad(){
+ var w=el('badWord').value.trim();if(!w)return;
+ bad.push(w);localStorage.setItem('badWords',JSON.stringify(bad));
+ el('badWord').value='';alert('هتظهر *** بعد كده');
+}
+function announce(){
+ var t=el('annText').value.trim();if(!t)return;
+ el('newsTxt').textContent='📢 إعلان المالك: '+t;
+ sys('📢 إعلان المالك: '+t);closePanels();
+}
+function setRank(r){
+ if(me.rank!='مالك'){alert('الترقية للمالك بس');return}
+ if(selected.name==me.name){alert('انت المالك أصلاً');return}
+ selected.rank=r;drawUsers();closePanels();
+ sys('تمت ترقية '+selected.name+' إلى '+r+' 👑');
+}
+function punish(t){
+ if(me.rank!='مالك'){alert('التحكم للمالك بس');return}
+ sys('تم '+t+' '+selected.name);
+ if(t.indexOf('كتم')<0)people=people.filter(function(p){return p.name!=selected.name});
+ drawUsers();closePanels();
+}
+function buy(){
+ if(me.coins<100){alert('كوينز مش كفاية');return}
+ me.coins-=100;el('coins').textContent=me.coins;
+ if(me.rank!='مالك'){me.rank='مميز ⭐';el('myRank').textContent=me.rank}
+ drawUsers();closePanels();sys('اشترى '+me.name+' مميز ⭐');
+}
+function drawEmojis(){
+ el('emos').innerHTML='';
+ var list=['😀','😂','😍','🔥','❤️','👍','👑','🎉','😎','🤣'].concat(myEmojis);
+ list.forEach(function(e){
+  var s=document.createElement('span');s.textContent=e;
+  s.onclick=function(){add(e,me.name,me.rank,me.pic);closePanels()};
+  el('emos').appendChild(s);
+ });
+}
+drawEmojis();
+</script>
+</body>
+</html>
