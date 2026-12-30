@@ -1,14 +1,150 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شاتنا</title><script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script><style>body{margin:0;font-family:sans-serif;background:#0f0f1a;color:#fff}#top{background:#1a1a2e;padding:10px;text-align:center;font-weight:bold;color:#f5c542}#online{background:#151528;padding:6px 10px;font-size:13px;color:#8f8;overflow-x:auto;white-space:nowrap}#msgs{height:66vh;overflow:auto;padding:10px}.m{background:#2456a6;border-radius:14px;padding:8px 12px;margin:6px 0;max-width:85%;width:fit-content;word-break:break-word}.me{background:#0a7a42;margin-right:auto}.own{border:2px solid #f5c542}.n{color:#f5c542;font-size:13px;font-weight:bold}.time{color:#bbb;font-size:11px}#bar,#emo{display:flex;gap:6px;padding:6px}input,select{flex:1;padding:12px;border-radius:10px;border:0;font-size:16px}button{padding:10px 14px;border:0;border-radius:10px;background:#f5c542;font-weight:bold}#emo button{background:#222;font-size:20px;padding:6px}#login{padding:30px 15px;text-align:center}#login input,#login select{width:90%;margin:6px 0}</style></head><body>
-<div id="login"><h2>💬 شاتنا</h2><input id="name" placeholder="اسمك"><select id="room"><option>العامة</option><option>الأصدقاء</option><option>الألعاب</option></select><br><button onclick="enter()">دخول</button></div>
-<div id="chat" style="display:none"><div id="top"></div><div id="online"></div><div id="msgs"></div><div id="emo"></div><div id="bar"><input id="txt" placeholder="اكتب رسالة..." onkeydown="if(event.key=='Enter')send()"><button onclick="send()">إرسال</button></div></div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شات زد</title>
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial}
+body{margin:0;background:#111;color:#fff;height:100dvh;display:flex;flex-direction:column}
+header{background:#075e54;padding:14px;font-size:22px;font-weight:bold;display:flex;justify-content:space-between}
+#login{padding:30px 18px;text-align:center}
+input,button{font-size:19px;padding:13px;border-radius:12px;border:0;margin:6px}
+input{width:92%;max-width:420px}
+button{background:#25d366;color:#fff;font-weight:bold;cursor:pointer}
+#chat{display:none;flex:1;flex-direction:column;min-height:0}
+#msgs{flex:1;overflow:auto;padding:12px;background:#0b141a}
+.msg{background:#1f2c34;padding:10px 13px;margin:8px 0;border-radius:14px;max-width:88%;font-size:19px;line-height:1.5;word-wrap:break-word}
+.me{background:#005c4b;margin-right:auto}
+.name{color:#53bdeb;font-weight:bold;cursor:pointer}
+.owner{color:gold}
+.sys{text-align:center;color:#aaa;font-size:15px;margin:8px}
+.msg img{max-width:100%;border-radius:10px;display:block;margin-top:6px}
+#bar{display:flex;padding:8px;background:#1f2c34;align-items:center}
+#text{flex:1;width:auto}
+#emoji{display:flex;gap:4px;padding:6px;background:#1f2c34;overflow:auto}
+#emoji button{background:none;font-size:26px;padding:4px;margin:0}
+label{font-size:27px;cursor:pointer;padding:6px}
+</style>
+</head>
+<body>
+<header><span>شات زد</span><span id="online">أونلاين: 0</span></header>
+<div id="login">
+<h2>ادخل الشات</h2>
+<input id="name" placeholder="اسمك، والمالك يكتب *9989 بعد اسمه"><br>
+<input id="room" placeholder="اسم الغرفة" value="العامة"><br>
+<button onclick="join()">دخول</button>
+<p>للخاص: دوس على اسم أي حد بعد ما تدخل</p>
+</div>
+<div id="chat">
+<div id="msgs"></div>
+<div id="emoji"></div>
+<div id="bar">
+<label>📷<input type="file" accept="image/*" hidden onchange="sendImg(this)"></label>
+<input id="text" placeholder="اكتب رسالة..." onkeydown="if(event.key=='Enter')send()">
+<button onclick="send()">إرسال</button>
+</div>
+</div>
 <script>
-var cli,myName,room,owner=false,users={},base='yfars9989chat9989/';
-'😂❤️🔥👍😎😭🎉👑'.split('').forEach(function(e){var b=document.createElement('button');b.textContent=e;b.onclick=function(){document.getElementById('txt').value+=e};document.getElementById('emo').appendChild(b)});
-function enter(){var v=document.getElementById('name').value.trim();if(!v)return alert('اكتب اسمك');if(v.endsWith('*9989')){owner=true;v=v.slice(0,-5)}myName=v;room=document.getElementById('room').value;document.getElementById('login').style.display='none';document.getElementById('chat').style.display='block';document.getElementById('top').textContent='💬 غرفة '+room+(owner?' 👑 أنت المالك':'');cli=new Paho.MQTT.Client('broker.hivemq.com',8884,'u'+Math.random().toString(16).slice(2));cli.onMessageArrived=onMsg;cli.connect({useSSL:true,onSuccess:function(){cli.subscribe(base+room);cli.subscribe(base+room+'/p');pub({type:'join',n:myName,o:owner});setInterval(beat,4000);beat()}})}
-function pub(o){var m=new Paho.MQTT.Message(JSON.stringify(o));m.destinationName=base+room;cli.send(m)}
-function beat(){var m=new Paho.MQTT.Message(JSON.stringify({n:myName,o:owner,t:Date.now()}));m.destinationName=base+room+'/p';cli.send(m);showOnline()}
-function showOnline(){var now=Date.now(),list=[];for(var k in users){if(now-users[k].t<12000)list.push((users[k].o?'👑 ':'🟢 ')+k)}document.getElementById('online').textContent='أونلاين ('+list.length+'): '+list.join('  ')}
-function onMsg(m){var o=JSON.parse(m.payloadString);if(m.destinationName.endsWith('/p')){users[o.n]={o:o.o,t:o.t};showOnline();return}if(o.type=='join')add('النظام','دخل '+o.n,false,false);else if(o.type=='kick'&&o.target==myName){alert('المالك طردك 👑');location.reload()}else if(o.type=='chat')add(o.n,o.t,o.n==myName,o.o)}
-function add(n,t,me,own){var d=document.createElement('div');d.className='m'+(me?' me':'')+(own?' own':'');var time=new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});d.innerHTML='<div class="n"></div><div></div><div class="time">'+time+'</div>';d.children[0].textContent=(own?'👑 ':'')+n;d.children[1].textContent=t;var b=document.getElementById('msgs');b.appendChild(d);b.scrollTop=b.scrollHeight}
-function send(){var i=document.getElementById('txt'),v=i.value.trim();if(!v)return;if(owner&&v.startsWith('طرد ')){pub({type:'kick',target:v.slice(4).trim()});add('النظام','طردت '+v.slice(4),false,true)}else pub({type:'chat',n:myName,t:v,o:owner});i.value=''}
-</script></body></html>
+let client,myName,room,owner=false,users={};
+const $=id=>document.getElementById(id);
+"😂 ❤️ 😍 😎 😭 🔥 👍 👏 🌹 ☕".split(" ").forEach(e=>{
+ let b=document.createElement("button");b.textContent=e
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شات زد</title><script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial}body{margin:0;background:#111;color:#fff;height:100dvh;display:flex;flex-direction:column}
+header{background:#075e54;padding:14px;font-size:22px;font-weight:bold;display:flex;justify-content:space-between}
+#login{padding:25px 18px;text-align:center}input,button,select{font-size:19px;padding:13px;border-radius:12px;border:0;margin:6px}
+input{width:92%;max-width:420px}button{background:#25d366;color:#fff;font-weight:bold}
+#chat{display:none;flex:1;flex-direction:column;min-height:0}#msgs{flex:1;overflow:auto;padding:12px;background:#0b141a}
+.msg{background:#1f2c34;padding:10px 13px;margin:8px 0;border-radius:14px;max-width:88%;font-size:19px;line-height:1.5;word-wrap:break-word}
+.me{background:#005c4b;margin-right:auto}.name{font-weight:bold;cursor:pointer}.sys{text-align:center;color:#aaa;font-size:15px;margin:8px}
+.msg img.pic{max-width:100%;border-radius:10px;display:block;margin-top:6px}.ava{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin-left:6px}
+#bar{display:flex;padding:8px;background:#1f2c34;align-items:center}#text{flex:1;width:auto}
+#emoji{display:flex;gap:4px;padding:6px;background:#1f2c34;overflow:auto}#emoji button{background:none;font-size:26px;padding:4px;margin:0}
+label{font-size:26px;cursor:pointer;padding:5px}audio{width:220px;display:block;margin-top:6px}
+</style></head><body>
+<header><span>شات زد</span><span id="online">أونلاين: 0</span></header>
+<div id="login"><h2>ادخل الشات</h2>
+<input id="name" placeholder="اسمك، والمالك *9989 بعد اسمه"><br>
+<input id="room" placeholder="اسم الغرفة" value="العامة"><br>
+<select id="color"><option value="#53bdeb">أزرق</option><option value="#ff5252">أحمر</option><option value="#ffd740">أصفر</option><option value="#69f0ae">أخضر</option><option value="#ea80fc">بنفسجي</option><option value="#ffab40">برتقالي</option></select><br>
+<label>صورة شخصية 📷<input type="file" accept="image/*" hidden onchange="setAva(this)"></label><br>
+<button onclick="join()">دخول</button>
+<p>دوس على اسم أي حد للخاص، والمالك يقدر يحظر ويطرد ويمسح الشات من زرار 🧹</p></div>
+<div id="chat"><div id="msgs"></div><div id="emoji"></div>
+<div id="bar">
+<button id="clearBtn" style="display:none;background:#c62828" onclick="clearChat()">🧹</button>
+<label>📷<input type="file" accept="image/*" hidden onchange="sendImg(this)"></label>
+<button id="mic" onclick="voice()">🎤</button>
+<input id="text" placeholder="اكتب رسالة..." onkeydown="if(event.key=='Enter')send()">
+<button onclick="send()">إرسال</button></div></div>
+<script>
+let client,myName,room,owner=false,users={},to=null,ava="",rec=null,chunks=[];
+const $=id=>document.getElementById(id),base="zadchat9989/";
+"😂 ❤️ 😍 😎 😭 🔥 👍 👏 🌹 ☕".split(" ").forEach(e=>{let b=document.createElement("button");b.textContent=e;b.onclick=()=>{$("text").value+=e;$("text").focus()};$("emoji").appendChild(b)});
+function esc(s){let d=document.createElement("div");d.textContent=s||"";return d.innerHTML}
+function show(m){let d=document.createElement("div");
+ if(m.sys){d.className="sys";d.textContent=m.sys}
+ else{d.className="msg"+(m.name==myName?" me":"");
+ d.innerHTML=(m.ava?'<img class="ava" src="'+m.ava+'">':'')+'<span class="name" style="color:'+(m.owner?"gold":m.color)+'" onclick="tapName(\''+esc(m.name)+'\')">'+(m.owner?"👑 ":"")+esc(m.name)+'</span>'+(m.to?' <small>(خاص)</small>':'')+'<br>'+esc(m.text)+(m.img?'<img class="pic" src="'+m.img+'">':'')+(m.audio?'<audio controls src="'+m.audio+'"></audio>':'')}
+ $("msgs").appendChild(d);$("msgs").scrollTop=999999}
+function pub(m){client.publish(base+room+"/msg",JSON.stringify(m))}<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شات زد</title><script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial}body{margin:0;background:#111;color:#fff;height:100dvh;display:flex;flex-direction:column}
+header{background:#075e54;padding:12px;font-size:21px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+header button{background:none;font-size:21px;padding:4px;margin:0}
+#login{padding:25px 18px;text-align:center}input,button,select{font-size:19px;padding:13px;border-radius:12px;border:0;margin:6px}
+input{width:92%;max-width:420px}button{background:#25d366;color:#fff;font-weight:bold}
+#chat{display:none;flex:1;flex-direction:column;min-height:0}#msgs{flex:1;overflow:auto;padding:12px;background:#0b141a;font-size:19px}
+body.light #msgs{background:#ece5dd}body.light .msg{background:#fff;color:#111}body.light .me{background:#dcf8c6}
+.msg{background:#1f2c34;padding:10px 13px;margin:8px 0;border-radius:14px;max-width:88%;line-height:1.5;word-wrap:break-word}
+.me{background:#005c4b;margin-right:auto}.name{font-weight:bold;cursor:pointer}.sys{text-align:center;color:#888;font-size:15px;margin:8px}
+.ann{background:#ffd740;color:#111;text-align:center;padding:12px;border-radius:12px;font-weight:bold;margin:8px}
+#pinned{display:none;background:#263238;color:#ffd740;padding:9px 12px;font-size:16px}
+.msg img.pic{max-width:100%;border-radius:10px;display:block;margin-top:6px}.ava{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin-left:6px}
+.big{font-size:64px;line-height:1.2}
+#bar{display:flex;padding:8px;background:#1f2c34;align-items:center}#text{flex:1;width:auto}
+#emoji{display:flex;gap:4px;padding:6px;background:#1f2c34;overflow:auto}#emoji button{background:none;font-size:26px;padding:4px;margin:0}
+label{font-size:26px;cursor:pointer;padding:5px}audio{width:220px;display:block;margin-top:6px}
+.mini{background:none;font-size:16px;padding:3px;margin:2px}#typing{color:#53bdeb;font-size:15px;padding:3px 12px;background:#0b141a;min-height:24px}
+</style></head><body>
+<header><span>شات زد</span><span>
+<button onclick="showUsers()">👥</button><button onclick="bg()">🎨</button>
+<button onclick="document.body.classList.toggle('light')">☀️</button>
+<button onclick="bigFont()">A+</button><span id="online">أونلاين: 0</span></span></header>
+<div id="login"><h2>ادخل الشات</h2>
+<input id="name" placeholder="اسمك، والمالك *9989 بعد اسمه"><br>
+<input id="room" placeholder="اسم الغرفة" value="العامة"><br>
+<select id="color"><option value="#53bdeb">أزرق</option><option value="#ff5252">أحمر</option><option value="#ffd740">أصفر</option><option value="#69f0ae">أخضر</option><option value="#ea80fc">بنفسجي</option><option value="#ffab40">برتقالي</option></select><br>
+<label>صورة شخصية 📷<input type="file" accept="image/*" hidden onchange="setAva(this)"></label><br>
+<button onclick="join()">دخول</button>
+<p>دوس على اسم أي حد للخاص أو الكتم، واكتب /نرد للعب</p></div>
+<div id="chat"><div id="pinned"></div><div id="msgs"></div><div id="typing"></div><div id="emoji"></div>
+<div id="bar">
+<button id="annBtn" style="display:none;background:#f9a825" onclick="announce()">📢</button>
+<button id="clearBtn" style="display:none;background:#c62828" onclick="clearChat()">🧹</button>
+<label>📷<input type="file" accept="image/*" hidden onchange="sendImg(this)"></label>
+<button id="mic" onclick="voice()">🎤</
+function join(){let n=$("name").value.trim();room=$("room").value.trim()||"العامة";if(!n)return alert("اكتب اسمك");
+ owner=n.endsWith("*9989");myName=n.replace("*9989","");
+ if(localStorage.getItem("ban_"+myName))return alert("انت محظور");
+ $("login").style.display="none";$("chat").style.display="flex";if(owner)$("clearBtn").style.display="block";
+ client=mqtt.connect("wss://broker.hivemq.com:8884/mqtt");
+ client.on("connect",()=>{client.subscribe(base+room+"/msg");client.subscribe(base+room+"/presence/+");client.subscribe(base+room+"/cmd");
+  setInterval(()=>client.publish(base+room+"/presence/"+myName,"1"),3000);pub({sys:"دخل "+myName+" الغرفة"})});
+ client.on("message",(t,p)=>{
+  if(t.includes("/presence/")){users[t.split("/").pop()]=Date.now();for(let u in users)if(Date.now()-users[u]>8000)delete users[u];
+   $("online").textContent="أونلاين: "+Object.keys(users).length;return}
+  let m=JSON.parse(p.toString());
+  if(t.endsWith("/cmd")){if(m.clear)$("msgs").innerHTML="";
+   if(m.kick==myName&&!owner){alert("تم طردك");location.reload()}
+
+ https://unpkg.com/mqtt/dist/mqtt.min.js                        if(m.ban==myName&&!owner){localStorage.setItem("ban_"+myName,1);alert("تم حظرك");location.reload()}
