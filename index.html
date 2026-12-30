@@ -416,5 +416,57 @@ changePic=function(e){
  r.readAsDataURL(e.target.files[0]);
 };
   </script>
+ <script>
+var oldEnter=enter;
+enter=function(name,rank){
+ oldEnter(name,rank);
+ localStorage.setItem('savedName',name);
+ localStorage.setItem('savedRank',rank);
+ localStorage.setItem('savedAge',me.age||'');
+};
+var outBtn=document.createElement('button');
+outBtn.className='icon';outBtn.textContent='🚪';
+outBtn.onclick=function(){
+ localStorage.removeItem('savedName');
+ localStorage.removeItem('savedRank');
+ localStorage.removeItem('savedAge');
+ location.reload();
+};
+el('top').appendChild(outBtn);
+window.addEventListener('load',function(){
+ var n=localStorage.getItem('savedName');
+ var r=localStorage.getItem('savedRank');
+ if(n&&r){
+  me.age=localStorage.getItem('savedAge')||'';
+  enter(n,r);
+ }
+});
+ </script>
+ <script>
+var oldEnter=enter;
+enter=function(name,rank){
+ oldEnter(name,rank);
+ localStorage.setItem('savedName',name);
+ localStorage.setItem('savedRank',rank);
+ localStorage.setItem('savedAge',me.age||'');
+};
+var outBtn=document.createElement('button');
+outBtn.className='icon';outBtn.textContent='🚪';
+outBtn.onclick=function(){
+ localStorage.removeItem('savedName');
+ localStorage.removeItem('savedRank');
+ localStorage.removeItem('savedAge');
+ location.reload();
+};
+el('top').appendChild(outBtn);
+window.addEventListener('load',function(){
+ var n=localStorage.getItem('savedName');
+ var r=localStorage.getItem('savedRank');
+ if(n&&r){
+  me.age=localStorage.getItem('savedAge')||'';
+  enter(n,r);
+ }
+});
+        </script>
 </body>
 </html>
