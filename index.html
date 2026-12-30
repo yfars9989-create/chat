@@ -1,170 +1,189 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>شات يوسف الكوماندا</title><script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <style>
-*{box-sizing:border-box;font-family:Tahoma,Arial}body{margin:0;color:#fff;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364)}
-header{background:linear-gradient(90deg,#075e54,#128c7e);padding:14px;font-size:21px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;box-shadow:0 3px 10px #0008}
-header button{background:#ffffff22;color:#fff;font-size:15px;padding:7px 10px;margin:2px;border-radius:20px;border:0}
-#login{padding:30px 18px;text-align:center;overflow:auto}
-.card{background:#ffffff14;border:1px solid #ffffff33;border-radius:24px;padding:24px 14px;max-width:440px;margin:auto;box-shadow:0 10px 30px #0008}
-.card h2{color:#ffd740;margin:5px;font-size:28px}
-input,button,select{font-size:19px;padding:14px;border-radius:16px;border:0;margin:7px}
-input,select{width:92%;max-width:400px;background:#fff;color:#111}
-button{background:linear-gradient(90deg,#25d366,#128c7e);color:#fff;font-weight:bold;box-shadow:0 4px 12px #0006}
+*{box-sizing:border-box;font-family:Tahoma}body{margin:0;color:#fff;height:100dvh;display:flex;flex-direction:column;background:#0b141a}
+header{background:linear-gradient(90deg,#075e54,#128c7e);padding:9px;font-weight:bold;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+header button{background:#fff3;color:#fff;font-size:14px;padding:7px 9px;border-radius:20px;border:0}
+#myAva{width:46px;height:46px;border-radius:50%;border:3px solid gold;object-fit:cover;margin-right:auto;background:#fff}
+input,button,select{font-size:18px;padding:13px;border-radius:15px;border:0;margin:6px}
+input,select{width:92%;max-width:400px}button{background:#128c7e;color:#fff;font-weight:bold}
+#login{padding:25px;text-align:center;overflow:auto}.card{background:#ffffff14;border:1px solid #fff3;border-radius:22px;padding:20px;max-width:440px;margin:auto}
 #chat{display:none;flex:1;flex-direction:column;min-height:0}
-#msgs{flex:1;overflow:auto;padding:14px;font-size:19px;background:radial-gradient(circle at top,#1d3b4a,#0b141a)}
-body.light #msgs{background:#ece5dd}body.light .msg{background:#fff;color:#111}body.light .me{background:#dcf8c6}body.light .mini{color:#333}
-.msg{background:#1f2c34;color:#fff;padding:11px 14px;margin:9px 0;border-radius:18px 18px 18px 4px;max-width:88%;line-height:1.5;word-wrap:break-word;box-shadow:0 3px 8px #0007}
-.me{background:linear-gradient(135deg,#005c4b,#128c7e);margin-right:auto;border-radius:18px 18px 4px 18px}
-.name{font-weight:bold;cursor:pointer}
-.badge{background:gold;color:#111;border-radius:12px;padding:2px 8px;font-size:14px}
-.badge2{background:#2196f3;color:#fff;border-radius:12px;padding:2px 8px;font-size:14px}
-.badge3{background:#9c27b0;color:#fff;border-radius:12px;padding:2px 8px;font-size:14px}
-.badge4{background:#2e7d32;color:#fff;border-radius:12px;padding:2px 8px;font-size:14px}
-.badge5{background:#795548;color:#fff;border-radius:12px;padding:2px 8px;font-size:14px}
-.badge img,.badge2 img,.badge3 img,.badge4 img,.badge5 img{width:18px;height:18px;vertical-align:-3px}
-.sys{text-align:center;color:#ffd740;background:#0007;border-radius:20px;padding:6px 12px;font-size:15px;margin:10px auto;width:fit-content}
-.ann{background:linear-gradient(90deg,#ffd740,#ffab40);color:#111;text-align:center;padding:13px;border-radius:16px;font-weight:bold;margin:8px}
-#pinned{display:none;background:#263238;color:#ffd740;padding:9px 12px;font-size:16px}
-.msg img.pic,.msg video{max-width:100%;border-radius:14px;display:block;margin-top:6px}.msg img.sticker{width:90px;display:block}
-.ava{width:36px;height:36px;border-radius:50%;vertical-align:middle;margin-left:6px;border:2px solid gold}
-#quick{display:flex;gap:6px;padding:7px;background:#12262e;overflow:auto}
-#quick button{flex:1;font-size:16px;padding:10px 6px;margin:0;border-radius:20px;white-space:nowrap}
-#bar{display:flex;padding:8px;background:#12262e;align-items:center;flex-wrap:wrap}#text{flex:1;width:auto;min-width:120px;border-radius:25px}
-#emoji{display:flex;gap:6px;padding:6px;background:#12262e;overflow:auto}#emoji button{background:none;padding:2px;margin:0;box-shadow:none}
-#emoji img{width:38px;height:38px}
-label{font-size:16px;cursor:pointer;padding:9px;color:#fff;background:#ffffff22;border-radius:20px;margin:2px}
-audio{width:220px;display:block;margin-top:6px}
-.mini{background:none;color:#ccc;font-size:15px;padding:3px;margin:2px;box-shadow:none}
-#typing{color:#53bdeb;font-size:15px;padding:3px 12px;min-height:24px}
+#msgs{flex:1;overflow:auto;padding:13px;font-size:19px;background:#0b141a}
+.msg{background:#1f2c34;padding:11px;margin:8px 0;border-radius:17px;max-width:88%;line-height:1.5;word-wrap:break-word}
+.me{background:#005c4b;margin-right:auto}.name{font-weight:bold;cursor:pointer}
+.b{background:gold;color:#111}.b2{background:#2196f3}.b3{background:#9c27b0}.b4{background:#2e7d32}.b5{background:#795548}
+.b,.b2,.b3,.b4,.b5{border-radius:12px;padding:2px 8px;font-size:14px;color:#fff}.b{color:#111}
+.b img,.b2 img,.b3 img,.b4 img,.b5 img{width:17px;vertical-align:-3px}
+.sys{text-align:center;color:#ffd740;background:#0008;border-radius:20px;padding:6px;margin:9px auto;width:fit-content;font-size:15px}
+.ann{background:#ffd740;color:#111;text-align:center;padding:12px;border-radius:15px;font-weight:bold;margin:8px}
+#pinned{display:none;background:#263238;color:#ffd740;padding:9px}
+.msg img.pic,.msg video{max-width:100%;border-radius:13px;display:block}.sticker{width:90px;display:block}
+.ava{width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-left:6px;object-fit:cover;border:2px solid #888}
+.frame-gold{border:3px solid gold!important;box-shadow:0 0 12px gold}
+.frame-fire{border:3px solid #ff5722!important;box-shadow:0 0 14px #ff5722}
+.frame-diamond{border:3px solid #4dd0e1!important;box-shadow:0 0 14px #4dd0e1}
+.frame-rainbow{border:3px solid #ea80fc!important;box-shadow:0 0 10px red,0 0 20px gold}
+.shiny-gold{background:linear-gradient(90deg,#ffd740,#fff,#ffd740);background-size:200%;-webkit-background-clip:text;color:transparent!important;animation:s 1.5s linear infinite}
+.shiny-neon{color:#69f0ae!important;text-shadow:0 0 12px #00e676}
+.shiny-rainbow{background:linear-gradient(90deg,red,gold,green,#2196f3,#9c27b0,red);background-size:300%;-webkit-background-clip:text;color:transparent!important;animation:s 2s linear infinite}
+@keyframes s{to{background-position:200%}}
+#quick,#emoji,#bottomLeft,#bar{display:flex;gap:6px;padding:6px;background:#12262e;overflow:auto;align-items:center}
+#quick button{flex:1;font-size:15px;padding:9px;margin:0}#emoji button{background:none;padding:1px;margin:0}#emoji img{width:37px}
+#bottomLeft{justify-content:flex-end}#bottomLeft button{font-size:15px;padding:8px 16px;margin:0}
+#text{flex:1;width:auto;min-width:110px;border-radius:24px}label{font-size:15px;background:#fff3;padding:9px;border-radius:20px;cursor:pointer}
+.mini{background:none;color:#ccc;font-size:14px;padding:3px;margin:2px}#typing{color:#53bdeb;font-size:14px;padding:2px 12px;min-height:22px}
+.panel{display:none;position:fixed;inset:0;background:#000c;z-index:9;overflow:auto;padding:18px}
+.box{background:#12262e;border:2px solid gold;border-radius:20px;max-width:430px;margin:auto;padding:16px;text-align:center}
+.box button{width:92%}.item{background:#fff2;border-radius:15px;padding:9px;margin:7px}audio{width:220px;display:block}
 </style></head><body>
-<header><span>شات يوسف الكوماندا</span><span>
-<button onclick="showUsers()">المتصلين</button><button onclick="bg()">خلفية</button>
-<button onclick="document.body.classList.toggle('light')">نهاري</button>
-<button onclick="bigFont()">A+</button><span id="online">أونلاين: 0</span></span></header>
-<div id="login"><div class="card"><h2>شات يوسف الكوماندا</h2><p>أهلاً بيك، اختار اسمك وغرفتك وادخل</p>
-<input id="name" placeholder="اسمك"><br>
-<select id="roomSel"><option>العامة</option><option>شباب</option><option>بنات</option><option>ألعاب</option><option>تعارف</option></select><br>
-<input id="room" placeholder="أو اكتب غرفة خاصة من عندك"><br>
+<header><span>شات يوسف الكوماندا</span>
+<button onclick="openStore()">المتجر</button>
+<button id="panelBtn" style="display:none;background:gold;color:#111" onclick="$('panel').style.display='block'">لوحة التحكم</button>
+<button onclick="bg()">خلفية</button><button onclick="logout()">خروج</button><span id="online">أونلاين: 0</span>
+<img id="myAva" onclick="$('avaFile').click()"><input id="avaFile" type="file" accept="image/*" hidden onchange="setAva(this)"></header>
+
+<div id="store" class="panel"><div class="box"><h2>المتجر</h2><p id="sp"></p><div id="items"></div>
+<button onclick="closeP()">قفل</button></div></div>
+<div id="panel" class="panel"><div class="box"><h2>لوحة التحكم</h2>
+<button onclick="announce()">إعلان للكل</button><button onclick="quizStart();closeP()">بدء مسابقة</button>
+<button onclick="rankCmd()">تغيير رتبة حد</button><button onclick="kickCmd()">طرد حد</button>
+<button onclick="banCmd()">حظر حد</button><button onclick="pinCmd()">تثبيت رسالة فوق</button>
+<button onclick="showUsers()">المتصلين</button>
+<button style="background:#c62828" onclick="if(confirm('مسح الشات؟'))cmd({clear:1});closeP()">مسح الشات عند الكل</button>
+<button onclick="closeP()">قفل</button></div></div>
+
+<div id="login"><div class="card"><h2 style="color:#ffd740">شات يوسف الكوماندا</h2>
+<input id="name" placeholder="اسمك"><br><select id="roomSel"></select><br>
+<input id="room" placeholder="أو غرفة خاصة من عندك"><br>
 <input id="pass" type="password" placeholder="كلمة سر الغرفة (اختياري)"><br>
-<select id="color"><option value="#53bdeb">لون الاسم: أزرق</option><option value="#ff5252">أحمر</option><option value="#ffd740">أصفر</option><option value="#69f0ae">أخضر</option><option value="#ea80fc">بنفسجي</option><option value="#ffab40">برتقالي</option></select><br>
+<select id="color"><option value="#53bdeb">أزرق</option><option value="#ff5252">أحمر</option><option value="#ffd740">أصفر</option><option value="#69f0ae">أخضر</option><option value="#ea80fc">بنفسجي</option></select><br>
 <label>صورة شخصية<input type="file" accept="image/*" hidden onchange="setAva(this)"></label><br><br>
-<button onclick="join()" style="width:92%">دخول الشات</button>
-<p>فيه مسابقة ونرد ونقاط وصور وفيديو وصوت جوه</p></div></div>
+<button onclick="join()" style="width:92%">دخول الشات</button></div></div>
+
 <div id="chat"><div id="pinned"></div><div id="msgs"></div><div id="typing"></div><div id="emoji"></div>
-<div id="quick">
-<button onclick="quizStart()">مسابقة</button>
-<button onclick="dice()">نرد</button>
-<button onclick="alert('نقاطك: '+points)">نقاطي</button>
-<button id="annBtn" style="display:none;background:#f9a825" onclick="announce()">إعلان</button>
-<button id="clearBtn" style="display:none;background:#c62828" onclick="clearChat()">مسح الشات</button>
-</div>
-<div id="bar">
-<label>صورة<input type="file" accept="image/*" hidden onchange="sendImg(this)"></label>
+<div id="quick"><button onclick="quizStart()">مسابقة</button><button onclick="dice()">نرد</button>
+<button onclick="alert('نقاطك: '+points)">نقاطي</button></div>
+<div id="bottomLeft"><button onclick="showUsers()">المتصلين</button><button onclick="switchRoom()">الغرف</button></div>
+<div id="bar"><label>صورة<input type="file" accept="image/*" hidden onchange="sendImg(this)"></label>
 <label>فيديو<input type="file" accept="video/*" hidden onchange="sendVideo(this)"></label>
 <button id="mic" onclick="voice()">صوت</button>
 <input id="text" placeholder="اكتب رسالة..." oninput="typing()" onkeydown="if(event.key=='Enter')send()">
 <button onclick="send()">إرسال</button></div></div>
 <script>
-let client,myName,room,owner=false,admin=false,users={},to=null,ava="",rec=null,chunks=[],reply="",fs=19,lastType=0,muted={},bgi=0,points=0,quiz=null;
-let ranks=JSON.parse(localStorage.getItem("ranks")||"{}");
-const $=id=>document.getElementById(id),base="youssefcommanda9989/";
+let client,myName,room,owner=false,admin=false,users={},to=null,rec,chunks=[],reply="",lastType=0,muted={},bgi=0,points=0,quiz=null;
+let ava=localStorage.myava||"",myFrame=localStorage.myframe||"",myShiny=localStorage.myshiny||"";
+let owned=JSON.parse(localStorage.owned||"[]"),ranks=JSON.parse(localStorage.ranks||"{}");
+const $=i=>document.getElementById(i),base="youssefcommanda9989/";
+const ROOMS=["العامة","شباب","بنات","تعارف","صداقة","حب","ضحك","كورة","ألعاب","أنمي","أفلام","أغاني","مصر","السعودية","المغرب","الجزائر","العراق","سوريا","الأردن","فلسطين","دراسة","شغل","تقنية","سيارات","طبخ","سفر","رياضة"];
+ROOMS.forEach(r=>{let o=document.createElement("option");o.textContent=r;$("roomSel").append(o)});
+const ITEMS=[["frame-gold","إطار ذهبي",20,"f"],["frame-fire","إطار ناري",50,"f"],["frame-diamond","إطار ماسي",100,"f"],["frame-rainbow","إطار قوس قزح",150,"f"],["shiny-gold","اسم لامع ذهبي",30,"s"],["shiny-neon","اسم نيون",60,"s"],["shiny-rainbow","اسم ملون متحرك",120,"s"]];
 const tw=c=>'<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/'+c+'.png">';
-const crown=tw("1f451"),shield=tw("1f6e1")+tw("2b50"),gem=tw("1f48e"),person=tw("1f464"),eye=tw("1f441");
-const questions=[["عاصمة مصر ايه؟","القاهرة"],["كام يوم في السنة؟","365"],["أكبر كوكب ايه؟","المشتري"],["كام لاعب في فريق الكورة؟","11"],["لون السماء ايه؟","ازرق"],["عاصمة السعودية ايه؟","الرياض"],["كام شهر في السنة؟","12"],["أسرع حيوان بري ايه؟","الفهد"],["أطول نهر في العالم ايه؟","النيل"],["كام قارة في العالم؟","7"]];
-function me(){return{name:myName,owner:owner,color:$("color").value,ava:ava}}
+const Q=[["عاصمة مصر ايه؟","القاهرة"],["كام يوم في السنة؟","365"],["أكبر كوكب ايه؟","المشتري"],["كام لاعب في فريق الكورة؟","11"],["عاصمة السعودية ايه؟","الرياض"],["كام شهر في السنة؟","12"],["أطول نهر في العالم ايه؟","النيل"],["كام قارة في العالم؟","7"]];
+$("myAva").src=ava||"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f464.png";
+function me(){return{name:myName,owner,color:$("color").value,ava,frame:myFrame,shiny:myShiny}}
+function closeP(){$("store").style.display=$("panel").style.display="none"}
+function openStore(){$("store").style.display="block";$("sp").textContent="نقاطك: "+points+" (المسابقة الصح بـ10)";
+$("items").innerHTML=ITEMS.map((it,i)=>'<div class="item"><b>'+it[1]+'</b><br>'+it[2]+' نقطة<br><button onclick="buy('+i+')">'+(owned.includes(it[0])?"استخدمه":"اشتري")+'</button></div>').join("")}
+function buy(i){let it=ITEMS[i];if(!owned.includes(it[0])){if(points<it[2])return alert("نقاطك مش كفاية");
+points-=it[2];localStorage["points_"+myName]=points;owned.push(it[0]);localStorage.owned=JSON.stringify(owned)}
+if(it[3]=="f"){myFrame=it[0];localStorage.myframe=it[0]}else{myShiny=it[0];localStorage.myshiny=it[0]}
+alert("بقى عندك "+it[1]);openStore()}
+function rankCmd(){let n=prompt("اسم مين؟\n"+Object.keys(users).join("\n"));if(!n)return;
+let a=prompt("مشرف / مميز / عضو / زائر"),m={"مشرف":"admin","مميز":"vip","عضو":"member","زائر":"visitor"};
+if(m[a])setRank(n.trim(),m[a],a);closeP()}
+function kickCmd(){let n=prompt("تطرد مين؟\n"+Object.keys(users).join("\n"));if(n)cmd({kick:n.trim()});closeP()}
+function banCmd(){let n=prompt("تحظر مين؟\n"+Object.keys(users).join("\n"));if(n)cmd({ban:n.trim()});closeP()}
+function pinCmd(){let t=prompt("الرسالة اللي تتثبت فوق");if(t)cmd({pin:t});closeP()}
 ["1f602","2764","1f60d","1f60e","1f62d","1f525","1f44d","1f44f","1f339","2615","1f389","1f634"].forEach(c=>{
- let u="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/"+c+".png";
- let b=document.createElement("button");b.innerHTML='<img src="'+u+'">';
- b.onclick=()=>{let m=me();m.text="";m.sticker=u;m.to=to;pub(m)};
- $("emoji").appendChild(b)});
+let u="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/"+c+".png",b=document.createElement("button");
+b.innerHTML='<img src="'+u+'">';b.onclick=()=>{let m=me();m.text="";m.sticker=u;m.to=to;pub(m)};$("emoji").append(b)});
 function esc(s){let d=document.createElement("div");d.textContent=s||"";return d.innerHTML}
 function norm(s){return s.trim().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه")}
 function showUsers(){alert("المتصلين:\n"+Object.keys(users).join("\n"))}
-function bigFont(){fs=fs>=27?17:fs+3;$("msgs").style.fontSize=fs+"px"}
-function bg(){let c=["","#1a237e","#4a148c","#004d40","#3e2723","#263238"];bgi=(bgi+1)%c.length;$("msgs").style.background=c[bgi]}
-function beep(){try{let a=new AudioContext(),o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start();o.stop(a.currentTime+.15)}catch(e){}
- if(navigator.vibrate)navigator.vibrate(120)}
-function rankOf(m){if(m.owner)return"owner";return ranks[m.name]||"visitor"}
-function rank(m){let r=rankOf(m);
- return r=="owner"?'<span class="badge">'+crown+' المالك</span> ':r=="admin"?'<span class="badge2">'+shield+' مشرف</span> ':r=="vip"?'<span class="badge3">'+gem+' مميز</span> ':r=="member"?'<span class="badge4">'+person+' عضو</span> ':'<span class="badge5">'+eye+' زائر</span> '}
-function applyMyRank(){admin=ranks[myName]=="admin";
- $("clearBtn").style.display=(owner||admin)?"block":"none";
- $("annBtn").style.display=(owner||admin)?"block":"none"}
+function bg(){let c=["","#1a237e","#4a148c","#004d40","#3e2723"];bgi=(bgi+1)%c.length;$("msgs").style.background=c[bgi]}
+function switchRoom(){let r=prompt("اكتب اسم الغرفة:\n"+ROOMS.join(" / "));if(!r)return;
+let s=JSON.parse(localStorage.session||"{}");s.room=r.trim();s.pass="";localStorage.session=JSON.stringify(s);location.reload()}
+function logout(){localStorage.removeItem("session");location.reload()}
+function rankOf(m){return m.owner?"owner":ranks[m.name]||"visitor"}
+function rank(m){let r=rankOf(m);return r=="owner"?'<span class="b">'+tw("1f451")+' المالك</span> ':r=="admin"?'<span class="b2">'+tw("1f6e1")+tw("2b50")+' مشرف</span> ':r=="vip"?'<span class="b3">'+tw("1f48e")+' مميز</span> ':r=="member"?'<span class="b4">'+tw("1f464")+' عضو</span> ':'<span class="b5">'+tw("1f441")+' زائر</span> '}
+function applyRank(){admin=ranks[myName]=="admin";$("panelBtn").style.display=(owner||admin)?"inline-block":"none"}
 function show(m){if(muted[m.name])return;let d=document.createElement("div");
- if(m.ann){d.className="ann";d.textContent="إعلان: "+m.ann}
- else if(m.sys){d.className="sys";d.textContent=m.sys}
- else{let r=rankOf(m);d.className="msg"+(m.name==myName?" me":"");d.id="m"+m.id;
- d.innerHTML=(m.ava?'<img class="ava" src="'+m.ava+'">':'')+rank(m)+'<span class="name" style="color:'+(r=="owner"?"gold":r=="admin"?"#64b5f6":r=="vip"?"#ea80fc":m.color)+'" onclick="tapName(\''+esc(m.name)+'\')">'+esc(m.name)+'</span>'+(m.to?' <small>(خاص)</small>':'')+(m.reply?'<br><small style="color:#aaa">رد على: '+esc(m.reply)+'</small>':'')+'<br>'+esc(m.text)+(m.sticker?'<img class="sticker" src="'+m.sticker+'">':'')+(m.img?'<img class="pic" src="'+m.img+'">':'')+(m.video?'<video controls src="'+m.video+'"></video>':'')+(m.audio?'<audio controls src="'+m.audio+'"></audio>':'')+'<br><button class="mini" onclick="like(\''+m.id+'\')">قلب <span id="like'+m.id+'">0</span></button><button class="mini" onclick="doReply(\''+esc(m.name)+'\',\''+esc((m.text||"صورة").slice(0,30))+'\')">رد</button><button class="mini" onclick="navigator.clipboard.writeText(\''+esc(m.text)+'\');alert(\'اتنسخت\')">نسخ</button>'+((owner||admin)?'<button class="mini" onclick="pin(\''+esc(m.text)+'\')">تثبيت</button>':'')+(m.name==myName?'<button class="mini" onclick="delMsg(\''+m.id+'\')">حذف</button>':'')}
- $("msgs").appendChild(d);$("msgs").scrollTop=999999;
- if(m.name&&m.name!=myName)beep()}
+if(m.ann){d.className="ann";d.textContent="إعلان: "+m.ann}
+else if(m.sys){d.className="sys";d.textContent=m.sys}
+else{let r=rankOf(m);d.className="msg"+(m.name==myName?" me":"");d.id="m"+m.id;
+d.innerHTML=(m.ava?'<img class="ava '+(m.frame||"")+'" src="'+m.ava+'">':'')+rank(m)+
+'<span class="name '+(m.shiny||"")+'" style="color:'+(r=="owner"?"gold":r=="admin"?"#64b5f6":r=="vip"?"#ea80fc":m.color)+'" onclick="tapName(\''+esc(m.name)+'\')">'+esc(m.name)+'</span>'+
+(m.to?' <small>(خاص)</small>':'')+(m.reply?'<br><small>رد على: '+esc(m.reply)+'</small>':'')+'<br>'+esc(m.text)+
+(m.sticker?'<img class="sticker" src="'+m.sticker+'">':'')+(m.img?'<img class="pic" src="'+m.img+'">':'')+
+(m.video?'<video controls src="'+m.video+'"></video>':'')+(m.audio?'<audio controls src="'+m.audio+'"></audio>':'')+
+'<br><button class="mini" onclick="cmd({like:\''+m.id+'\'})">قلب <span id="like'+m.id+'">0</span></button>'+
+'<button class="mini" onclick="doReply(\''+esc(m.name)+'\',\''+esc((m.text||"صورة").slice(0,25))+'\')">رد</button>'+
+((owner||admin)?'<button class="mini" onclick="cmd({pin:\''+esc(m.text)+'\'})">تثبيت</button>':'')+
+(m.name==myName?'<button class="mini" onclick="cmd({del:\''+m.id+'\'})">حذف</button>':'')}
+$("msgs").append(d);$("msgs").scrollTop=999999;if(m.name&&m.name!=myName&&navigator.vibrate)navigator.vibrate(100)}
 function pub(m){m.id=Date.now()+""+Math.floor(Math.random()*999);client.publish(base+room+"/msg",JSON.stringify(m))}
 function cmd(m){client.publish(base+room+"/cmd",JSON.stringify(m))}
-function like(id){cmd({like:id})}function delMsg(id){cmd({del:id})}function pin(t){cmd({pin:t})}
 function doReply(n,t){reply=n+": "+t;$("text").placeholder="رد على "+n;$("text").focus()}
-function announce(){let a=prompt("اكتب الإعلان");if(a)pub({ann:a})}
-function quizStart(){let q=questions[Math.floor(Math.random()*questions.length)];cmd({quiz:q[1]});pub({sys:"سؤال المسابقة: "+q[0]})}
+function announce(){let a=prompt("اكتب الإعلان");if(a)pub({ann:a});closeP()}
+function quizStart(){let q=Q[Math.floor(Math.random()*Q.length)];cmd({quiz:q[1]});pub({sys:"سؤال المسابقة: "+q[0]})}
 function dice(){let m=me();m.text="رمى النرد وطلع: "+(1+Math.floor(Math.random()*6));pub(m)}
 function typing(){if(Date.now()-lastType>2000){lastType=Date.now();client.publish(base+room+"/typing/"+myName,"1")}}
 function join(){let n=$("name").value.trim();if(!n)return alert("اكتب اسمك");
- room=($("room").value.trim()||$("roomSel").value)+($("pass").value?"-"+$("pass").value:"");
- owner=n.includes("9989");
- myName=n.replace(/[*]?9989/g,"").trim()||"يوسف الكوماندا";
- if(localStorage.getItem("ban_"+myName))return alert("انت محظور");
- points=+localStorage.getItem("points_"+myName)||0;
- $("login").style.display="none";$("chat").style.display="flex";applyMyRank();
- client=mqtt.connect("wss://broker.hivemq.com:8884/mqtt");
- client.on("connect",()=>{client.subscribe(base+room+"/msg");client.subscribe(base+room+"/presence/+");
-  client.subscribe(base+room+"/cmd");client.subscribe(base+room+"/typing/+");
-  setInterval(()=>client.publish(base+room+"/presence/"+myName,"1"),3000);
-  pub({sys:"دخل "+myName+" الغرفة، نقاطه "+points})});
- client.on("message",(t,p)=>{
-  if(t.includes("/presence/")){users[t.split("/").pop()]=Date.now();for(let u in users)if(Date.now()-users[u]>8000)delete users[u];
-   $("online").textContent="أونلاين: "+Object.keys(users).length;return}
-  if(t.includes("/typing/")){let u=t.split("/").pop();if(u!=myName){$("typing").textContent=u+" بيكتب الآن...";
-   setTimeout(()=>$("typing").textContent="",2500)}return}
-  let m=JSON.parse(p.toString());
-  if(t.endsWith("/cmd")){if(m.clear)$("msgs").innerHTML="";
-   if(m.quiz!==undefined)quiz=m.quiz;
-   if(m.rank){ranks[m.rank.name]=m.rank.r;localStorage.setItem("ranks",JSON.stringify(ranks));applyMyRank()}
-   if(m.pin){$("pinned").style.display="block";$("pinned").textContent="مثبت: "+m.pin}
-   if(m.del&&$("m"+m.del))$("m"+m.del).remove();
-   if(m.like&&$("like"+m.like))$("like"+m.like).textContent=+($("like"+m.like).textContent)+1;
-   if(m.kick==myName&&!owner){alert("تم طردك");location.reload()}
-   if(m.ban==myName&&!owner){localStorage.setItem("ban_"+myName,1);alert("تم حظرك");location.reload()}return}
-  if(m.to&&m.to!=myName&&m.name!=myName)return;show(m)})}
-function setRank(n,r,label){cmd({rank:{name:n,r:r}});pub({sys:n+" بقى "+label})}
+localStorage.session=JSON.stringify({n,roomSel:$("roomSel").value,room:$("room").value,pass:$("pass").value,color:$("color").value});
+room=($("room").value.trim()||$("roomSel").value)+($("pass").value?"-"+$("pass").value:"");
+owner=n.includes("9989");myName=n.replace(/[*_]?9989/g,"").replace(/_/g," ").trim()||"يوسف الكوماندا";
+if(localStorage["ban_"+myName])return alert("انت محظور");
+points=+localStorage["points_"+myName]||0;
+$("login").style.display="none";$("chat").style.display="flex";applyRank();
+if(room=="العامة")$("msgs").style.background="linear-gradient(#0009,#0009),url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200) center/cover";
+client=mqtt.connect("wss://broker.hivemq.com:8884/mqtt");
+client.on("connect",()=>{["msg","cmd","presence/+","typing/+"].forEach(t=>client.subscribe(base+room+"/"+t));
+setInterval(()=>client.publish(base+room+"/presence/"+myName,"1"),3000);
+pub({sys:"دخل "+myName+" غرفة "+room+"، نقاطه "+points})});
+client.on("message",(t,p)=>{
+if(t.includes("/presence/")){users[t.split("/").pop()]=Date.now();
+for(let u in users)if(Date.now()-users[u]>8000)delete users[u];
+$("online").textContent="أونلاين: "+Object.keys(users).length;return}
+if(t.includes("/typing/")){let u=t.split("/").pop();if(u!=myName){$("typing").textContent=u+" بيكتب الآن...";
+setTimeout(()=>$("typing").textContent="",2500)}return}
+let m=JSON.parse(p);
+if(t.endsWith("/cmd")){if(m.clear)$("msgs").innerHTML="";if(m.quiz!==undefined)quiz=m.quiz;
+if(m.rank){ranks[m.rank.name]=m.rank.r;localStorage.ranks=JSON.stringify(ranks);applyRank()}
+if(m.pin){$("pinned").style.display="block";$("pinned").textContent="مثبت: "+m.pin}
+if(m.del&&$("m"+m.del))$("m"+m.del).remove();
+if(m.like&&$("like"+m.like))$("like"+m.like).textContent=+$("like"+m.like).textContent+1;
+if(m.kick==myName&&!owner){alert("تم طردك");logout()}
+if(m.ban==myName&&!owner){localStorage["ban_"+myName]=1;alert("تم حظرك");logout()}return}
+if(m.to&&m.to!=myName&&m.name!=myName)return;show(m)})}
+function setRank(n,r,l){cmd({rank:{name:n,r}});pub({sys:n+" بقى "+l})}
 function tapName(n){if(n==myName)return;
- let a=prompt(owner?"اكتب: خاص / كتم / طرد / حظر / مشرف / مميز / عضو / زائر":admin?"اكتب: خاص / كتم / طرد / حظر":"اكتب: خاص / كتم","خاص");if(!a)return;
- if(a=="كتم"){muted[n]=1;return alert("كتمت "+n)}
- if(owner&&a=="مشرف")return setRank(n,"admin","مشرف");
- if(owner&&a=="مميز")return setRank(n,"vip","مميز");
- if(owner&&a=="عضو")return setRank(n,"member","عضو");
- if(owner&&a=="زائر")return setRank(n,"visitor","زائر");
- if((owner||admin)&&a=="طرد")return cmd({kick:n});
- if((owner||admin)&&a=="حظر")return cmd({ban:n});
- to=n;$("text").placeholder="رسالة خاصة إلى "+n;$("text").focus()}
-function clearChat(){if(confirm("مسح الشات عند الكل؟"))cmd({clear:1})}
-function send(){let t=$("text").value.trim();if(!t)return;
- let m=me();m.text=t;m.to=to;m.reply=reply;pub(m);
- if(quiz&&norm(t)==norm(quiz)){points++;localStorage.setItem("points_"+myName,points);
-  cmd({quiz:null});setTimeout(()=>pub({sys:myName+" جاوب صح وبقى عنده "+points+" نقطة"}),300)}
- $("text").value="";to=null;reply="";$("text").placeholder="اكتب رسالة..."}
-function shrink(f,size,cb){let img=new Image();img.src=URL.createObjectURL(f);
- img.onload=()=>{let c=document.createElement("canvas"),s=Math.min(1,size/img.width);
- c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
- cb(c.toDataURL("image/jpeg",.7))}}
-function setAva(i){if(i.files[0])shrink(i.files[0],120,d=>{ava=d;alert("تم اختيار الصورة")})}
+let a=prompt(owner?"خاص / كتم / طرد / حظر / مشرف / مميز / عضو / زائر":admin?"خاص / كتم / طرد / حظر":"خاص / كتم","خاص");if(!a)return;
+if(a=="كتم"){muted[n]=1;return alert("كتمت "+n)}
+let m={"مشرف":"admin","مميز":"vip","عضو":"member","زائر":"visitor"};
+if(owner&&m[a])return setRank(n,m[a],a);
+if((owner||admin)&&a=="طرد")return cmd({kick:n});
+if((owner||admin)&&a=="حظر")return cmd({ban:n});
+to=n;$("text").placeholder="رسالة خاصة إلى "+n;$("text").focus()}
+function send(){let t=$("text").value.trim();if(!t)return;let m=me();m.text=t;m.to=to;m.reply=reply;pub(m);
+if(quiz&&norm(t)==norm(quiz)){points+=10;localStorage["points_"+myName]=points;cmd({quiz:null});
+setTimeout(()=>pub({sys:myName+" جاوب صح وكسب 10 وبقى عنده "+points}),300)}
+$("text").value="";to=null;reply="";$("text").placeholder="اكتب رسالة..."}
+function shrink(f,size,cb){let img=new Image();img.src=URL.createObjectURL(f);img.onload=()=>{
+let c=document.createElement("canvas"),s=Math.min(1,size/img.width);c.width=img.width*s;c.height=img.height*s;
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))}}
+function setAva(i){if(i.files[0])shrink(i.files[0],150,d=>{ava=d;localStorage.myava=d;$("myAva").src=d;alert("اتغيرت صورتك")})}
 function sendImg(i){if(i.files[0])shrink(i.files[0],700,d=>{let m=me();m.text="";m.img=d;m.to=to;pub(m);to=null})}
-function sendVideo(i){let f=i.files[0];if(!f)return;
- if(f.size>3000000)return alert("الفيديو كبير، اختار فيديو صغير أقل من 3 ميجا");
- let r=new FileReader();r.onload=()=>{let m=me();m.text="فيديو";m.video=r.result;m.to=to;pub(m);to=null};
- r.readAsDataURL(f)}
+function sendVideo(i){let f=i.files[0];if(!f)return;if(f.size>3000000)return alert("الفيديو كبير، أقل من 3 ميجا");
+let r=new FileReader();r.onload=()=>{let m=me();m.text="فيديو";m.video=r.result;m.to=to;pub(m);to=null};r.readAsDataURL(f)}
 async function voice(){if(rec&&rec.state=="recording"){rec.stop();$("mic").textContent="صوت";return}
- try{let s=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(s);chunks=[];
- rec.ondataavailable=e=>chunks.push(e.data);
- rec.onstop=()=>{let r=new FileReader();r.onload=()=>{let m=me();m.text="رسالة صوتية";m.audio=r.result;m.to=to;pub(m)};
-  r.readAsDataURL(new Blob(chunks,{type:"audio/webm"}));s.getTracks().forEach(t=>t.stop())};
- rec.start();$("mic").textContent="إيقاف";alert("بيسجل، دوس إيقاف للإرسال")}catch(e){alert("اسمح بالمايك الأول")}}
+try{let s=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(s);chunks=[];
+rec.ondataavailable=e=>chunks.push(e.data);
+rec.onstop=()=>{let r=new FileReader();r.onload=()=>{let m=me();m.text="رسالة صوتية";m.audio=r.result;m.to=to;pub(m)};
+r.readAsDataURL(new Blob(chunks,{type:"audio/webm"}));s.getTracks().forEach(t=>t.stop())};
+rec.start();$("mic").textContent="إيقاف";alert("بيسجل، دوس إيقاف للإرسال")}catch(e){alert("اسمح بالمايك الأول")}}
+onload=()=>{let s=JSON.parse(localStorage.session||"null");if(!s)return;
+$("name").value=s.n;$("roomSel").value=s.roomSel||"العامة";$("room").value=s.room||"";
+$("pass").value=s.pass||"";$("color").value=s.color||"#53bdeb";join()};
 </script></body></html>
