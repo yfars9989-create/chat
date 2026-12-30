@@ -8,29 +8,31 @@ header button{background:#fff3;color:#fff;font-size:14px;padding:7px 9px;border-
 #myAva{width:46px;height:46px;border-radius:50%;border:3px solid gold;object-fit:cover;margin-right:auto;background:#fff}
 input,button,select{font-size:18px;padding:13px;border-radius:15px;border:0;margin:6px}
 input,select{width:92%;max-width:400px}button{background:#128c7e;color:#fff;font-weight:bold}
-#login{padding:25px;text-align:center;overflow:auto}.card{background:#ffffff14;border:1px solid #fff3;border-radius:22px;padding:20px;max-width:440px;margin:auto}
+#login{padding:25px;text-align:center;overflow:auto;flex:1;background-size:cover;background-position:center}
+.card{background:#000a;border:1px solid #fff3;border-radius:22px;padding:20px;max-width:440px;margin:auto}
 #chat{display:none;flex:1;flex-direction:column;min-height:0}
-#msgs{flex:1;overflow:auto;padding:13px;font-size:19px;background:#0b141a}
-.msg{background:#1f2c34;padding:11px;margin:8px 0;border-radius:17px;max-width:88%;line-height:1.5;word-wrap:break-word}
-.me{background:#005c4b;margin-right:auto}.name{font-weight:bold;cursor:pointer}
+#msgs{flex:1;overflow:auto;padding:13px;font-size:19px;background:#0b141a;background-size:cover;background-position:center}
+.msg{background:#1f2c34e6;padding:11px;margin:8px 0;border-radius:17px;max-width:88%;line-height:1.5;word-wrap:break-word}
+.me{background:#005c4be6;margin-right:auto}.name{font-weight:bold;cursor:pointer}
 .b{background:gold;color:#111}.b2{background:#2196f3}.b3{background:#9c27b0}.b4{background:#2e7d32}.b5{background:#795548}
 .b,.b2,.b3,.b4,.b5{border-radius:12px;padding:2px 8px;font-size:14px;color:#fff}.b{color:#111}
 .b img,.b2 img,.b3 img,.b4 img,.b5 img{width:17px;vertical-align:-3px}
 .sys{text-align:center;color:#ffd740;background:#0008;border-radius:20px;padding:6px;margin:9px auto;width:fit-content;font-size:15px}
 .ann{background:#ffd740;color:#111;text-align:center;padding:12px;border-radius:15px;font-weight:bold;margin:8px}
 #pinned{display:none;background:#263238;color:#ffd740;padding:9px}
+#yt{display:none;background:#000}#yt iframe{width:100%;height:220px;border:0}
 .msg img.pic,.msg video{max-width:100%;border-radius:13px;display:block}.sticker{width:90px;display:block}
 .ava{width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-left:6px;object-fit:cover;border:2px solid #888;cursor:pointer}
-.frame-gold{border:3px solid gold!important;box-shadow:0 0 12px gold}
-.frame-fire{border:3px solid #ff5722!important;box-shadow:0 0 14px #ff5722}
-.frame-diamond{border:3px solid #4dd0e1!important;box-shadow:0 0 14px #4dd0e1}
-.frame-rainbow{border:3px solid #ea80fc!important;box-shadow:0 0 10px red,0 0 20px gold}
+.frame-gold{border:3px solid gold!important;box-shadow:0 0 12px gold}.frame-fire{border:3px solid #ff5722!important;box-shadow:0 0 14px #ff5722}
+.frame-diamond{border:3px solid #4dd0e1!important;box-shadow:0 0 14px #4dd0e1}.frame-rainbow{border:3px solid #ea80fc!important;box-shadow:0 0 10px red,0 0 20px gold}
 .shiny-gold{background:linear-gradient(90deg,#ffd740,#fff,#ffd740);background-size:200%;-webkit-background-clip:text;color:transparent!important;animation:s 1.5s linear infinite}
 .shiny-neon{color:#69f0ae!important;text-shadow:0 0 12px #00e676}
 .shiny-rainbow{background:linear-gradient(90deg,red,gold,green,#2196f3,#9c27b0,red);background-size:300%;-webkit-background-clip:text;color:transparent!important;animation:s 2s linear infinite}
 @keyframes s{to{background-position:200%}}
-#quick,#emoji,#bottomLeft,#bar{display:flex;gap:6px;padding:6px;background:#12262e;overflow:auto;align-items:center}
-#quick button{flex:1;font-size:15px;padding:9px;margin:0}#emoji button{background:none;padding:1px;margin:0;font-size:30px}#emoji img{width:37px}
+#quick,#custom,#emoji,#bottomLeft,#bar{display:flex;gap:6px;padding:6px;background:#12262e;overflow:auto;align-items:center}
+#quick button,#custom button{flex:1;font-size:15px;padding:9px;margin:0;white-space:nowrap}
+#custom button{background:#6a1b9a}#custom:empty{display:none}
+#emoji button{background:none;padding:1px;margin:0;font-size:30px}#emoji img{width:37px}
 #bottomLeft{justify-content:flex-end}#bottomLeft button{font-size:15px;padding:8px 16px;margin:0}
 #text{flex:1;width:auto;min-width:110px;border-radius:24px}label{font-size:15px;background:#fff3;padding:9px;border-radius:20px;cursor:pointer}
 .mini{background:none;color:#ccc;font-size:14px;padding:3px;margin:2px}#typing{color:#53bdeb;font-size:14px;padding:2px 12px;min-height:22px}
@@ -40,7 +42,7 @@ input,select{width:92%;max-width:400px}button{background:#128c7e;color:#fff;font
 #profCover{width:100%;height:150px;object-fit:cover;border-radius:15px;background:linear-gradient(90deg,#075e54,#128c7e)}
 #profAva{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid gold;margin-top:-55px;background:#fff}
 </style></head><body>
-<header><span>شات يوسف الكوماندا</span>
+<header id="head"><span>شات يوسف الكوماندا</span>
 <button onclick="openStore()">المتجر</button>
 <button id="panelBtn" style="display:none;background:gold;color:#111" onclick="$('panel').style.display='block'">لوحة التحكم</button>
 <button onclick="bg()">خلفية</button><button onclick="logout()">خروج</button><span id="online">أونلاين: 0</span>
@@ -51,13 +53,24 @@ input,select{width:92%;max-width:400px}button{background:#128c7e;color:#fff;font
 <button onclick="closeP()">قفل</button></div></div>
 <div id="store" class="panel"><div class="box"><h2>المتجر</h2><p id="sp"></p><div id="items"></div>
 <button onclick="closeP()">قفل</button></div></div>
-<div id="panel" class="panel"><div class="box"><h2>لوحة التحكم</h2>
+<div id="panel" class="panel"><div class="box"><h2>👑 لوحة التحكم</h2>
+<button onclick="addBtn()">➕ إضافة زر من عندي</button>
+<button onclick="delBtn()">حذف زر ضفته</button>
+<button onclick="addRoom()">➕ إضافة غرفة جديدة</button>
+<button onclick="addQuiz()">➕ إضافة سؤال مسابقة</button>
+<button onclick="addEmoji()">➕ إضافة إيموشن للشات</button>
+<button onclick="delEmoji()">حذف إيموشن ضفته</button>
+<button onclick="ytCmd()">▶️ تشغيل يوتيوب للكل</button>
+<button onclick="cmd({yt:''});closeP()">قفل اليوتيوب</button>
+<button onclick="setImgCmd('loginBg','رابط صورة صفحة الدخول')">🖼️ تغيير صورة الدخول</button>
+<button onclick="setImgCmd('roomBg','رابط صورة غرفة العامة')">🖼️ تغيير صورة العامة</button>
+<button onclick="colorCmd()">🎨 تغيير ألوان العامة</button>
+<button onclick="muteVisitors()">🔇 كتم / فتح الزوار</button>
+<button onclick="addBad()">🚫 إضافة كلمة ممنوعة</button>
+<button onclick="listBad()">الكلمات الممنوعة</button><button onclick="delBad()">حذف كلمة ممنوعة</button>
 <button onclick="announce()">إعلان للكل</button><button onclick="quizStart();closeP()">بدء مسابقة</button>
 <button onclick="rankCmd()">تغيير رتبة حد</button><button onclick="kickCmd()">طرد حد</button>
 <button onclick="banCmd()">حظر حد</button><button onclick="pinCmd()">تثبيت رسالة فوق</button>
-<button onclick="addEmoji()">➕ إضافة إيموشن</button>
-<button onclick="addBad()">🚫 إضافة كلمة ممنوعة</button>
-<button onclick="listBad()">الكلمات الممنوعة</button><button onclick="delBad()">حذف كلمة ممنوعة</button>
 <button onclick="showUsers()">المتصلين</button>
 <button style="background:#c62828" onclick="if(confirm('مسح الشات؟'))cmd({clear:1});closeP()">مسح الشات عند الكل</button>
 <button onclick="closeP()">قفل</button></div></div>
@@ -68,7 +81,8 @@ input,select{width:92%;max-width:400px}button{background:#128c7e;color:#fff;font
 <select id="color"><option value="#53bdeb">أزرق</option><option value="#ff5252">أحمر</option><option value="#ffd740">أصفر</option><option value="#69f0ae">أخضر</option><option value="#ea80fc">بنفسجي</option></select><br>
 <label>صورة شخصية<input type="file" accept="image/*" hidden onchange="setAva(this)"></label><br><br>
 <button onclick="join()" style="width:92%">دخول الشات</button></div></div>
-<div id="chat"><div id="pinned"></div><div id="msgs"></div><div id="typing"></div><div id="emoji"></div>
+<div id="chat"><div id="pinned"></div><div id="yt"></div><div id="msgs"></div><div id="typing"></div><div id="emoji"></div>
+<div id="custom"></div>
 <div id="quick"><button onclick="quizStart()">مسابقة</button><button onclick="dice()">نرد</button>
 <button onclick="alert('نقاطك: '+points)">نقاطي</button></div>
 <div id="bottomLeft"><button onclick="showUsers()">المتصلين</button><button onclick="switchRoom()">الغرف</button></div>
@@ -82,20 +96,54 @@ let client,myName,room,owner=false,admin=false,users={},profiles={},to=null,rec,
 let ava=localStorage.myava||"",cover=localStorage.mycover||"",myFrame=localStorage.myframe||"",myShiny=localStorage.myshiny||"";
 let owned=JSON.parse(localStorage.owned||"[]"),ranks=JSON.parse(localStorage.ranks||"{}");
 let badWords=JSON.parse(localStorage.badWords||"[]"),myEmojis=JSON.parse(localStorage.myEmojis||"[]");
+let myBtns=JSON.parse(localStorage.myBtns||"[]"),myRooms=JSON.parse(localStorage.myRooms||"[]"),myQuiz=JSON.parse(localStorage.myQuiz||"[]");
+let set=JSON.parse(localStorage.chatSet||"{}");
 const $=i=>document.getElementById(i),base="youssefcommanda9989/";
 const ROOMS=["العامة","شباب","بنات","تعارف","صداقة","حب","ضحك","كورة","ألعاب","أنمي","أفلام","أغاني","مصر","السعودية","المغرب","الجزائر","العراق","سوريا","الأردن","فلسطين","دراسة","شغل","تقنية","سيارات","طبخ","سفر","رياضة"];
-ROOMS.forEach(r=>{let o=document.createElement("option");o.textContent=r;$("roomSel").append(o)});
+function drawRooms(){let v=$("roomSel").value;$("roomSel").innerHTML="";
+ROOMS.concat(myRooms).forEach(r=>{let o=document.createElement("option");o.textContent=r;$("roomSel").append(o)});
+if(v)$("roomSel").value=v}
+drawRooms();
 const ITEMS=[["frame-gold","إطار ذهبي",20,"f"],["frame-fire","إطار ناري",50,"f"],["frame-diamond","إطار ماسي",100,"f"],["frame-rainbow","إطار قوس قزح",150,"f"],["shiny-gold","اسم لامع ذهبي",30,"s"],["shiny-neon","اسم نيون",60,"s"],["shiny-rainbow","اسم ملون متحرك",120,"s"]];
 const tw=c=>'<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/'+c+'.png">';
 const Q=[["عاصمة مصر ايه؟","القاهرة"],["كام يوم في السنة؟","365"],["أكبر كوكب ايه؟","المشتري"],["كام لاعب في فريق الكورة؟","11"],["عاصمة السعودية ايه؟","الرياض"],["كام شهر في السنة؟","12"],["أطول نهر في العالم ايه؟","النيل"],["كام قارة في العالم؟","7"]];
 $("myAva").src=ava||"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f464.png";
+function applySet(){localStorage.chatSet=JSON.stringify(set);
+if(set.loginBg)$("login").style.backgroundImage="url("+set.loginBg+")";
+if(set.theme){$("head").style.background=set.theme;document.querySelectorAll("#quick,#custom,#emoji,#bottomLeft,#bar").forEach(e=>e.style.background=set.theme)}
+if(set.roomBg&&(!room||room=="العامة"))$("msgs").style.backgroundImage="linear-gradient(#0009,#0009),url("+set.roomBg+")";
+if(set.bgColor&&!set.roomBg)$("msgs").style.background=set.bgColor}
+applySet();
 function me(){return{name:myName,owner,color:$("color").value,ava,cover,frame:myFrame,shiny:myShiny,points}}
 function closeP(){$("store").style.display=$("panel").style.display=$("profile").style.display="none"}
 function censor(t){if(!t)return t;badWords.forEach(w=>{if(w)t=t.split(w).join("***")});return t}
-function addBad(){if(!owner)return alert("المالك بس");let w=prompt("اكتب الكلمة الممنوعة");if(!w)return;cmd({bad:w.trim()});closeP();alert("اتضافت، أي حد يكتبها هتظهر ***")}
-function listBad(){alert(badWords.length?"الكلمات الممنوعة:\n"+badWords.join("\n"):"مفيش كلمات ممنوعة لسه")}
-function delBad(){if(!owner)return alert("المالك بس");let w=prompt("احذف كلمة ايه؟\n"+badWords.join("\n"));if(w)cmd({badDel:w.trim()});closeP()}
-function addEmoji(){if(!owner)return alert("المالك بس");let e=prompt("حط إيموجي زي 🦁 أو رابط صورة إيموشن");if(!e)return;cmd({emojiAdd:e.trim()});closeP();alert("اتضاف الإيموشن عند الكل")}
+function onlyOwner(){if(!owner){alert("المالك بس");return 1}}
+function addBtn(){if(onlyOwner())return;let n=prompt("اسم الزر ايه؟ زي: قوانين الشات");if(!n)return;
+let t=prompt("الزر يعمل ايه؟ اكتب: رسالة / رابط","رسالة");if(!t)return;
+let v=prompt(t.trim()=="رابط"?"حط الرابط":"اكتب الرسالة اللي هتتبعت لما حد يدوس الزر");if(!v)return;
+cmd({btnAdd:{n:n.trim(),t:t.trim(),v:v.trim()}});closeP();alert("اتضاف الزر عند الكل")}
+function delBtn(){if(onlyOwner())return;let n=prompt("احذف زر ايه؟\n"+myBtns.map(b=>b.n).join("\n"));
+if(n)cmd({btnDel:n.trim()});closeP()}
+function drawBtns(){$("custom").innerHTML="";myBtns.forEach(b=>{let x=document.createElement("button");
+x.textContent=b.n;x.onclick=()=>{if(b.t=="رابط")window.open(b.v,"_blank");
+else if(canTalk()){let m=me();m.text=b.v;pub(m)}};$("custom").append(x)})}
+function addRoom(){if(onlyOwner())return;let r=prompt("اسم الغرفة الجديدة ايه؟");if(r)cmd({roomAdd:r.trim()});closeP()}
+function addQuiz(){if(onlyOwner())return;let q=prompt("اكتب السؤال");if(!q)return;
+let a=prompt("اكتب الإجابة الصح");if(a)cmd({quizAdd:[q.trim(),a.trim()]});closeP();alert("اتضاف السؤال للمسابقة")}
+function addBad(){if(onlyOwner())return;let w=prompt("اكتب الكلمة الممنوعة");if(w)cmd({bad:w.trim()});closeP()}
+function listBad(){alert(badWords.length?badWords.join("\n"):"مفيش كلمات ممنوعة")}
+function delBad(){if(onlyOwner())return;let w=prompt("احذف كلمة ايه؟\n"+badWords.join("\n"));if(w)cmd({badDel:w.trim()});closeP()}
+function addEmoji(){if(onlyOwner())return;let e=prompt("حط إيموجي زي 🦁 أو رابط صورة");if(e)cmd({emojiAdd:e.trim()});closeP()}
+function delEmoji(){if(onlyOwner())return;let e=prompt("احذف إيموشن ايه؟\n"+myEmojis.join("\n"));if(e)cmd({emojiDel:e.trim()});closeP()}
+function ytCmd(){if(onlyOwner())return;let u=prompt("حط رابط فيديو يوتيوب");if(!u)return;
+let id=(u.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{6,})/)||[])[1]||u.trim();cmd({yt:id});closeP()}
+function setImgCmd(k,t){if(onlyOwner())return;let u=prompt(t+"\nحط رابط الصورة، أو اكتب حذف");if(!u)return;
+let o={};o[k]=u=="حذف"?"":u.trim();cmd({set:o});closeP();alert("اتغيرت عند الكل")}
+function colorCmd(){if(onlyOwner())return;let c=prompt("اكتب لون: أخضر / أحمر / أزرق / بنفسجي / أسود / ذهبي / وردي","أزرق");if(!c)return;
+let m={"أخضر":["#075e54","#0b141a"],"أحمر":["#b71c1c","#2b0a0a"],"أزرق":["#0d47a1","#0a1628"],"بنفسجي":["#4a148c","#1a0a2e"],"أسود":["#212121","#000"],"ذهبي":["#8d6e00","#241d00"],"وردي":["#ad1457","#2b0a1a"]};
+if(m[c.trim()])cmd({set:{theme:m[c.trim()][0],bgColor:m[c.trim()][1],roomBg:""}});closeP()}
+function muteVisitors(){if(onlyOwner())return;cmd({set:{muteVisitors:!set.muteVisitors}});
+pub({sys:set.muteVisitors?"المالك فتح الكلام للزوار":"المالك كتم الزوار"});closeP()}
 function drawEmojis(){$("emoji").innerHTML="";
 ["1f602","2764","1f60d","1f60e","1f62d","1f525","1f44d","1f44f","1f339","2615","1f389","1f634"].forEach(c=>{
 let u="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/"+c+".png",b=document.createElement("button");
@@ -103,7 +151,7 @@ b.innerHTML='<img src="'+u+'">';b.onclick=()=>{let m=me();m.text="";m.sticker=u;
 myEmojis.forEach(e=>{let b=document.createElement("button");
 if(e.startsWith("http"))b.innerHTML='<img src="'+e+'">';else b.textContent=e;
 b.onclick=()=>{let m=me();if(e.startsWith("http")){m.text="";m.sticker=e}else m.text=e;m.to=to;pub(m)};$("emoji").append(b)})}
-drawEmojis();
+drawEmojis();drawBtns();
 function openProfile(n){if(!n)return;let p=n==myName?me():(profiles[n]||{name:n});
 $("profCover").src=p.cover||"";$("profAva").src=p.ava||"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f464.png";
 $("profAva").className=p.frame||"";$("profName").textContent=p.name;$("profName").className=p.shiny||"";
@@ -111,7 +159,7 @@ $("profRank").innerHTML=rank(p);
 $("profInfo").textContent=(users[n]?"متصل دلوقتي 🟢":"مش متصل 🔴")+(p.points!==undefined?" | نقاطه: "+p.points:"");
 $("profBtns").innerHTML=n==myName?'<button onclick="$(\'avaFile\').click()">تغيير الصورة الشخصية</button><button onclick="$(\'coverFile\').click()">تغيير صورة الغلاف</button>':'<button onclick="closeP();to=\''+esc(n)+'\';$(\'text\').placeholder=\'رسالة خاصة إلى '+esc(n)+'\';$(\'text\').focus()">رسالة خاصة</button>';
 $("profile").style.display="block"}
-function openStore(){$("store").style.display="block";$("sp").textContent="نقاطك: "+points+" (المسابقة الصح بـ10)";
+function openStore(){$("store").style.display="block";$("sp").textContent="نقاطك: "+points;
 $("items").innerHTML=ITEMS.map((it,i)=>'<div class="item"><b>'+it[1]+'</b><br>'+it[2]+' نقطة<br><button onclick="buy('+i+')">'+(owned.includes(it[0])?"استخدمه":"اشتري")+'</button></div>').join("")}
 function buy(i){let it=ITEMS[i];if(!owned.includes(it[0])){if(points<it[2])return alert("نقاطك مش كفاية");
 points-=it[2];localStorage["points_"+myName]=points;owned.push(it[0]);localStorage.owned=JSON.stringify(owned)}
@@ -127,80 +175,8 @@ function esc(s){let d=document.createElement("div");d.textContent=s||"";return d
 function norm(s){return s.trim().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه")}
 function showUsers(){alert("المتصلين:\n"+Object.keys(users).join("\n"))}
 function bg(){let c=["","#1a237e","#4a148c","#004d40","#3e2723"];bgi=(bgi+1)%c.length;$("msgs").style.background=c[bgi]}
-function switchRoom(){let r=prompt("اكتب اسم الغرفة:\n"+ROOMS.join(" / "));if(!r)return;
+function switchRoom(){let r=prompt("اكتب اسم الغرفة:\n"+ROOMS.concat(myRooms).join(" / "));if(!r)return;
 let s=JSON.parse(localStorage.session||"{}");s.room=r.trim();s.pass="";localStorage.session=JSON.stringify(s);location.reload()}
 function logout(){localStorage.removeItem("session");location.reload()}
 function rankOf(m){return m.owner?"owner":ranks[m.name]||"visitor"}
-function rank(m){let r=rankOf(m);return r=="owner"?'<span class="b">'+tw("1f451")+' المالك</span> ':r=="admin"?'<span class="b2">'+tw("1f6e1")+tw("2b50")+' مشرف</span> ':r=="vip"?'<span class="b3">'+tw("1f48e")+' مميز</span> ':r=="member"?'<span class="b4">'+tw("1f464")+' عضو</span> ':'<span class="b5">'+tw("1f441")+' زائر</span> '}
-function applyRank(){admin=ranks[myName]=="admin";$("panelBtn").style.display=(owner||admin)?"inline-block":"none"}
-function show(m){if(m.name)profiles[m.name]=m;if(muted[m.name])return;let d=document.createElement("div");
-if(m.ann){d.className="ann";d.textContent="إعلان: "+censor(m.ann)}
-else if(m.sys){d.className="sys";d.textContent=m.sys}
-else{let r=rankOf(m);d.className="msg"+(m.name==myName?" me":"");d.id="m"+m.id;
-d.innerHTML=(m.ava?'<img class="ava '+(m.frame||"")+'" src="'+m.ava+'" onclick="openProfile(\''+esc(m.name)+'\')">':'')+rank(m)+
-'<span class="name '+(m.shiny||"")+'" style="color:'+(r=="owner"?"gold":r=="admin"?"#64b5f6":r=="vip"?"#ea80fc":m.color)+'" onclick="tapName(\''+esc(m.name)+'\')">'+esc(m.name)+'</span>'+
-(m.to?' <small>(خاص)</small>':'')+(m.reply?'<br><small>رد على: '+esc(censor(m.reply))+'</small>':'')+'<br>'+esc(censor(m.text))+
-(m.sticker?'<img class="sticker" src="'+m.sticker+'">':'')+(m.img?'<img class="pic" src="'+m.img+'">':'')+
-(m.video?'<video controls src="'+m.video+'"></video>':'')+(m.audio?'<audio controls src="'+m.audio+'"></audio>':'')+
-'<br><button class="mini" onclick="cmd({like:\''+m.id+'\'})">قلب <span id="like'+m.id+'">0</span></button>'+
-'<button class="mini" onclick="doReply(\''+esc(m.name)+'\',\''+esc((m.text||"صورة").slice(0,25))+'\')">رد</button>'+
-((owner||admin)?'<button class="mini" onclick="cmd({pin:\''+esc(m.text)+'\'})">تثبيت</button>':'')+
-(m.name==myName?'<button class="mini" onclick="cmd({del:\''+m.id+'\'})">حذف</button>':'')}
-$("msgs").append(d);$("msgs").scrollTop=999999;if(m.name&&m.name!=myName&&navigator.vibrate)navigator.vibrate(100)}
-function pub(m){m.id=Date.now()+""+Math.floor(Math.random()*999);client.publish(base+room+"/msg",JSON.stringify(m))}
-function cmd(m){client.publish(base+room+"/cmd",JSON.stringify(m))}
-function doReply(n,t){reply=n+": "+t;$("text").placeholder="رد على "+n;$("text").focus()}
-function announce(){let a=prompt("اكتب الإعلان");if(a)pub({ann:a});closeP()}
-function quizStart(){let q=Q[Math.floor(Math.random()*Q.length)];cmd({quiz:q[1]});pub({sys:"سؤال المسابقة: "+q[0]})}
-function dice(){let m=me();m.text="رمى النرد وطلع: "+(1+Math.floor(Math.random()*6));pub(m)}
-function typing(){if(Date.now()-lastType>2000){lastType=Date.now();client.publish(base+room+"/typing/"+myName,"1")}}
-function join(){let n=$("name").value.trim();if(!n)return alert("اكتب اسمك");
-localStorage.session=JSON.stringify({n,roomSel:$("roomSel").value,room:$("room").value,pass:$("pass").value,color:$("color").value});
-room=($("room").value.trim()||$("roomSel").value)+($("pass").value?"-"+$("pass").value:"");
-owner=n.includes("9989");myName=n.replace(/[*_]?9989/g,"").replace(/_/g," ").trim()||"يوسف الكوماندا";
-if(localStorage["ban_"+myName])return alert("انت محظور");
-points=+localStorage["points_"+myName]||0;
-$("login").style.display="none";$("chat").style.display="flex";applyRank();
-if(room=="العامة")$("msgs").style.background="linear-gradient(#0009,#0009),url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200) center/cover";
-client=mqtt.connect("wss://broker.hivemq.com:8884/mqtt");
-client.on("connect",()=>{["msg","cmd","presence/+","typing/+"].forEach(t=>client.subscribe(base+room+"/"+t));
-setInterval(()=>client.publish(base+room+"/presence/"+myName,"1"),3000);
-pub({sys:"دخل "+myName+" غرفة "+room+"، نقاطه "+points})});
-client.on("message",(t,p)=>{
-if(t.includes("/presence/")){users[t.split("/").pop()]=Date.now();
-for(let u in users)if(Date.now()-users[u]>8000)delete users[u];
-$("online").textContent="أونلاين: "+Object.keys(users).length;return}
-if(t.includes("/typing/")){let u=t.split("/").pop();if(u!=myName){$("typing").textContent=u+" بيكتب الآن...";
-setTimeout(()=>$("typing").textContent="",2500)}return}
-let m=JSON.parse(p);
-if(t.endsWith("/cmd")){if(m.clear)$("msgs").innerHTML="";if(m.quiz!==undefined)quiz=m.quiz;
-if(m.bad&&!badWords.includes(m.bad)){badWords.push(m.bad);localStorage.badWords=JSON.stringify(badWords)}
-if(m.badDel){badWords=badWords.filter(w=>w!=m.badDel);localStorage.badWords=JSON.stringify(badWords)}
-if(m.emojiAdd&&!myEmojis.includes(m.emojiAdd)){myEmojis.push(m.emojiAdd);localStorage.myEmojis=JSON.stringify(myEmojis);drawEmojis()}
-if(m.rank){ranks[m.rank.name]=m.rank.r;localStorage.ranks=JSON.stringify(ranks);applyRank()}
-if(m.pin){$("pinned").style.display="block";$("pinned").textContent="مثبت: "+censor(m.pin)}
-if(m.del&&$("m"+m.del))$("m"+m.del).remove();
-if(m.like&&$("like"+m.like))$("like"+m.like).textContent=+$("like"+m.like).textContent+1;
-if(m.kick==myName&&!owner){alert("تم طردك");logout()}
-if(m.ban==myName&&!owner){localStorage["ban_"+myName]=1;alert("تم حظرك");logout()}return}
-if(m.to&&m.to!=myName&&m.name!=myName)return;show(m)})}
-function setRank(n,r,l){cmd({rank:{name:n,r}});pub({sys:n+" بقى "+l})}
-function tapName(n){if(n==myName)return openProfile(n);
-let a=prompt(owner?"بروفايل / خاص / كتم / طرد / حظر / مشرف / مميز / عضو / زائر":admin?"بروفايل / خاص / كتم / طرد / حظر":"بروفايل / خاص / كتم","بروفايل");if(!a)return;
-if(a=="بروفايل")return openProfile(n);
-if(a=="كتم"){muted[n]=1;return alert("كتمت "+n)}
-let m={"مشرف":"admin","مميز":"vip","عضو":"member","زائر":"visitor"};
-if(owner&&m[a])return setRank(n,m[a],a);
-if((owner||admin)&&a=="طرد")return cmd({kick:n});
-if((owner||admin)&&a=="حظر")return cmd({ban:n});
-to=n;$("text").placeholder="رسالة خاصة إلى "+n;$("text").focus()}
-function send(){let t=$("text").value.trim();if(!t)return;
-if(badWords.some(w=>w&&t.includes(w)))alert("في كلمة ممنوعة، هتظهر ***");
-let m=me();m.text=t;m.to=to;m.reply=reply;pub(m);
-if(quiz&&norm(t)==norm(quiz)){points+=10;localStorage["points_"+myName]=points;cmd({quiz:null});
-setTimeout(()=>pub({sys:myName+" جاوب صح وكسب 10 وبقى عنده "+points}),300)}
-$("text").value="";to=null;reply="";$("text").placeholder="اكتب رسالة..."}
-function shrink(f,size,cb){let img=new Image();img.src=URL.createObjectURL(f);img.onload=()=>{
-let c=document.createElement("canvas"),s=Math.min(1,size/img.width);c.width=img.width*s;c.height=img.height*s;
-c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))}}
-function setAva(i){if(i.files[0])shrink(i.fi
+function rank(m){let r=rankOf(m);return r=="owner"?'<span class="b">'+tw("1f451")+' المالك</span> ':r=="admin"?'<span class="b2">'+tw("1f6e1")+tw("2b50")+' مشرف</span> ':r=="vip"?'<span class="b3">'+tw("1f48e")+' مميز</span> ':r=="member"?'<span class="b4">'+tw
